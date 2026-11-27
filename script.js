@@ -126,3 +126,93 @@ if (footerText) {
 // ========================================
 
 console.log("StudySupport website loaded successfully.");
+
+
+// ========================================
+// PORTFOLIO CATEGORY FILTER
+// ========================================
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const sampleCards = document.querySelectorAll(".sample-card");
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+            btn.setAttribute("aria-pressed", "false");
+        });
+
+        button.classList.add("active");
+        button.setAttribute("aria-pressed", "true");
+
+        const filter = button.dataset.filter;
+
+        sampleCards.forEach(card => {
+
+            card.hidden = !(
+                filter === "all" ||
+                card.dataset.category === filter
+            );
+
+        });
+
+    });
+
+});
+
+
+// ========================================
+// SAMPLE IMAGE PREVIEW
+// ========================================
+
+const imageModal = document.getElementById("image-modal");
+const modalImage = document.getElementById("modal-image");
+const modalCaption = document.getElementById("modal-caption");
+const modalClose = document.getElementById("modal-close");
+
+const sampleImages = document.querySelectorAll(".sample-image");
+
+if (imageModal && modalImage && modalCaption && modalClose) {
+
+    sampleImages.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const image = button.querySelector("img");
+
+            if (!image) return;
+
+            modalImage.src = image.src;
+            modalImage.alt = image.alt;
+            modalCaption.textContent = image.alt;
+
+            imageModal.showModal();
+            document.body.classList.add("modal-open");
+
+        });
+
+    });
+
+    modalClose.addEventListener("click", () => {
+
+        imageModal.close();
+
+    });
+
+    imageModal.addEventListener("click", event => {
+
+        if (event.target === imageModal) {
+            imageModal.close();
+        }
+
+    });
+
+    imageModal.addEventListener("close", () => {
+
+        document.body.classList.remove("modal-open");
+
+    });
+
+}

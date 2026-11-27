@@ -1,0 +1,472 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080B12">
+
+    <title>Samples | StudySupport</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="header">
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                StudySupport.
+            </a>
+
+            <button class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Toggle navigation"
+                    aria-controls="nav-links"
+                    aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="samples.html" class="active"
+                       aria-current="page">Samples</a></li>
+                <li><a href="order.html">Order</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- PORTFOLIO SECTION -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="samples-heading">
+
+                    <span class="hero-tag">
+                        Our Portfolio
+                    </span>
+
+                    <h1 class="section-title">
+                        Quality That
+                        <span class="highlight">Speaks.</span>
+                    </h1>
+
+                    <p class="section-description">
+                        Explore our demonstration samples
+                        and discover our documentation
+                        and design services.
+                    </p>
+
+                    <p class="section-description" lang="hi">
+                        हमारी सेवाओं के नमूने देखें।
+                    </p>
+
+                </div>
+
+                <!-- FILTER BUTTONS -->
+
+                <div class="sample-filters"
+                     role="group"
+                     aria-label="Filter portfolio samples">
+
+                    <button class="filter-btn active"
+                            data-filter="all"
+                            aria-pressed="true">
+                        All
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="handwritten"
+                            aria-pressed="false">
+                        Handwritten
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="typing"
+                            aria-pressed="false">
+                        Typing
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="ppt"
+                            aria-pressed="false">
+                        PPT
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="report"
+                            aria-pressed="false">
+                        Reports
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="pdf"
+                            aria-pressed="false">
+                        PDF
+                    </button>
+
+                    <button class="filter-btn"
+                            data-filter="proofreading"
+                            aria-pressed="false">
+                        Proofreading
+                    </button>
+
+                </div>
+
+                <!-- SAMPLE GRID -->
+
+                <div class="samples-grid">
+
+                    <!-- SAMPLE 1 -->
+
+                    <article class="sample-card"
+                             data-category="handwritten">
+
+                        <button class="sample-image"
+                                aria-label="Preview handwritten notes">
+
+                            <img src="assets/samples/handwritten.jpg"
+                                 alt="DBMS handwritten notes demonstration"
+                                 loading="lazy">
+
+                            <span class="sample-overlay">
+                                <i class="fa-solid fa-expand"></i>
+                            </span>
+
+                        </button>
+
+                        <div class="sample-content">
+
+                            <span class="sample-category">
+                                Demonstration Sample
+                            </span>
+
+                            <h3>Handwritten Notes</h3>
+
+                            <p>Database Management System</p>
+
+                            <a href="order.html?service=handwritten"
+                               class="btn btn-primary">
+                                Request Service
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <!-- SAMPLE 2 -->
+
+                    <article class="sample-card"
+                             data-category="typing">
+
+                        <button class="sample-image"
+                                aria-label="Preview document typing">
+
+                            <img src="assets/samples/typing.jpg"
+                                 alt="Computer networks document typing sample"
+                                 loading="lazy">
+
+                            <span class="sample-overlay">
+                                <i class="fa-solid fa-expand"></i>
+                            </span>
+
+                        </button>
+
+                        <div class="sample-content">
+
+                            <span class="sample-category">
+                                Demonstration Sample
+                            </span>
+
+                            <h3>Document Typing</h3>
+
+                            <p>Introduction to Computer Networks</p>
+
+                            <a href="order.html?service=typing"
+                               class="btn btn-primary">
+                                Request Service
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <!-- SAMPLE 3 -->
+
+                    <article class="sample-card"
+                             data-category="ppt">
+
+                        <button class="sample-image"
+                                aria-label="Preview PPT design">
+
+                            <img src="assets/samples/ppt.jpg"
+                                 alt="Royal purple data analytics presentation"
+                                 loading="lazy">
+
+                            <span class="sample-overlay">
+                                <i class="fa-solid fa-expand"></i>
+                            </span>
+
+                        </button>
+
+                        <div class="sample-content">
+
+                            <span class="sample-category">
+                                Demonstration Sample
+                            </span>
+
+                            <h3>PPT Design</h3>
+
+                            <p>Data Analytics Presentation</p>
+
+                            <a href="order.html?service=ppt"
+                               class="btn btn-primary">
+                                Request Service
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <!-- SAMPLE 4 -->
+
+                    <article class="sample-card"
+                             data-category="report">
+
+                        <button class="sample-image"
+                                aria-label="Preview project report">
+
+                            <img src="assets/samples/report.jpg"
+                                 alt="Student performance analytics report sample"
+                                 loading="lazy">
+
+                            <span class="sample-overlay">
+                                <i class="fa-solid fa-expand"></i>
+                            </span>
+
+                        </button>
+
+                        <div class="sample-content">
+
+                            <span class="sample-category">
+                                Demonstration Sample
+                            </span>
+
+                            <h3>Project Report</h3>
+
+                            <p>Student Performance Analytics</p>
+
+                            <a href="order.html?service=report"
+                               class="btn btn-primary">
+                                Request Service
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <!-- SAMPLE 5 -->
+
+                    <article class="sample-card"
+                             data-category="pdf">
+
+                        <button class="sample-image"
+                                aria-label="Preview PDF editing">
+
+                            <img src="assets/samples/pdf.jpg"
+                                 alt="PDF editing and formatting demonstration"
+                                 loading="lazy">
+
+                            <span class="sample-overlay">
+                                <i class="fa-solid fa-expand"></i>
+                            </span>
+
+                        </button>
+
+                        <div class="sample-content">
+
+                            <span class="sample-category">
+                                Demonstration Sample
+                            </span>
+
+                            <h3>PDF Editing</h3>
+
+                            <p>Document Editing and Organization</p>
+
+                            <a href="order.html?service=pdf"
+                               class="btn btn-primary">
+                                Request Service
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                    <!-- SAMPLE 6 -->
+
+                    <article class="sample-card"
+                             data-category="proofreading">
+
+                        <button class="sample-image"
+                                aria-label="Preview proofreading">
+
+                            <img src="assets/samples/proofreading.jpg"
+                                 alt="Before and after proofreading demonstration"
+                                 loading="lazy">
+
+                            <span class="sample-overlay">
+                                <i class="fa-solid fa-expand"></i>
+                            </span>
+
+                        </button>
+
+                        <div class="sample-content">
+
+                            <span class="sample-category">
+                                Demonstration Sample
+                            </span>
+
+                            <h3>Proofreading</h3>
+
+                            <p>Grammar, Spelling and Readability</p>
+
+                            <a href="order.html?service=proofreading"
+                               class="btn btn-primary">
+                                Request Service
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <p class="sample-disclaimer">
+                    These AI-generated visual mockups are
+                    illustrative design samples, not completed
+                    customer orders. Any displayed data and
+                    project results are illustrative.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- IMAGE PREVIEW -->
+
+        <dialog class="image-modal"
+                id="image-modal"
+                aria-label="Sample image preview">
+
+            <button class="modal-close"
+                    id="modal-close"
+                    aria-label="Close image preview">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <img id="modal-image" alt="">
+
+            <p id="modal-caption"></p>
+
+        </dialog>
+
+        <!-- CTA SECTION -->
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="cta-box">
+
+                    <h2>Like What You See?</h2>
+
+                    <p>
+                        Share your requirements and get
+                        a personalized quotation.
+                    </p>
+
+                    <a href="order.html" class="btn btn-dark">
+                        Get Started
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div>
+                    <h3 class="logo">StudySupport.</h3>
+
+                    <p>
+                        Professional documentation and
+                        learning support for students.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>Quick Links</h3>
+
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="samples.html">Samples</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3>Support</h3>
+
+                    <ul>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="order.html">Place an Order</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; 2026 StudySupport.
+                    All Rights Reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
