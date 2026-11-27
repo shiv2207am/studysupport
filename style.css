@@ -607,3 +607,42 @@ textarea {
         scroll-behavior: auto !important;
     }
 }
+
+
+/* ========================================
+   16. SERVICE PAGE STYLING
+======================================== */
+
+.service-features {
+    margin: 20px 0 25px;
+}
+
+.service-features li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 10px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.service-features li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--lime);
+    font-weight: 700;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.service-card .btn {
+    width: 100%;
+    margin-top: auto;
+}
+
+.service-card .btn:hover {
+    box-shadow: 0 0 20px rgba(0, 71, 255, 0.4);
+}
