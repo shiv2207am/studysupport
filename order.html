@@ -64,274 +64,382 @@
 
     <!-- ORDER SECTION -->
 
-    <main>
+   
+<main>
+<main>
 
-        <section class="section">
+    <section class="section">
 
-            <div class="container">
+        <div class="container">
 
-                <div class="order-heading">
+            <div class="order-heading">
 
-                    <span class="hero-tag">
-                        Let's Get Started
-                    </span>
+                <span class="hero-tag">
+                    SMART CHECKOUT
+                </span>
 
-                    <h1 class="section-title">
+                <h1 class="section-title">
+                    Place Your
+                    <span class="highlight">Order.</span>
+                </h1>
 
-                        Place Your
-                        <span class="highlight">Order.</span>
-
-                    </h1>
-
-                    <p class="section-description">
-
-                        Select your service, check the estimated
-                        price and share your requirements on WhatsApp.
-
-                    </p>
-
-                    <p class="section-description" lang="hi">
-
-                        अपनी जरूरत बताएं और WhatsApp पर ऑर्डर करें।
-
-                    </p>
-
-                </div>
-
-                <div class="order-grid">
-
-                    <!-- ORDER FORM -->
-
-                    <div class="order-form-card">
-
-                        <h2>
-                            <i class="fa-solid fa-clipboard-list"></i>
-                            Order Details
-                        </h2>
-
-                        <form id="order-form">
-
-                            <div class="form-group">
-
-                                <label for="customer-name">
-                                    Full Name *
-                                </label>
-
-                                <input type="text"
-                                       id="customer-name"
-                                       placeholder="Enter your full name"
-                                       maxlength="80"
-                                       required>
-
-                            </div>
-
-                            <div class="form-group">
-
-                                <label for="customer-phone">
-                                    WhatsApp Number *
-                                </label>
-
-                                <input type="tel"
-                                       id="customer-phone"
-                                       placeholder="Enter 10-digit mobile number"
-                                       pattern="[6-9][0-9]{9}"
-                                       maxlength="10"
-                                       inputmode="numeric"
-                                       required>
-
-                            </div>
-
-                            <div class="form-group">
-
-                                <label for="order-service">
-                                    Select Service *
-                                </label>
-
-                                <select id="order-service" required>
-
-                                    <option value="">
-                                        Choose a service
-                                    </option>
-
-                                    <option value="handwritten">
-                                        Handwritten Notes
-                                    </option>
-
-                                    <option value="typing">
-                                        Document Typing
-                                    </option>
-
-                                    <option value="ppt">
-                                        PPT Design
-                                    </option>
-
-                                    <option value="report">
-                                        Project Report Formatting
-                                    </option>
-
-                                    <option value="pdf">
-                                        PDF Editing
-                                    </option>
-
-                                    <option value="proofreading">
-                                        Proofreading
-                                    </option>
-
-                                </select>
-
-                            </div>
-
-                            <div class="form-group">
-
-                                <label for="order-quantity"
-                                       id="quantity-label">
-                                    Quantity *
-                                </label>
-
-                                <input type="number"
-                                       id="order-quantity"
-                                       min="1"
-                                       max="10000"
-                                       step="1"
-                                       value="1"
-                                       required>
-
-                            </div>
-
-                            <div class="form-group">
-
-                                <label for="order-deadline">
-                                    Delivery Deadline *
-                                </label>
-
-                                <input type="date"
-                                       id="order-deadline"
-                                       required>
-
-                            </div>
-
-                            <div class="form-group">
-
-                                <label for="order-requirements">
-                                    Additional Requirements
-                                </label>
-
-                                <textarea
-                                    id="order-requirements"
-                                    rows="5"
-                                    maxlength="1000"
-                                    placeholder="Describe your requirements here..."></textarea>
-
-                            </div>
-
-                            <p class="order-privacy">
-
-                                Your details will be included in
-                                a WhatsApp message. Review the
-                                message before sending it.
-
-                            </p>
-
-                            <button type="submit"
-                                    class="btn whatsapp-btn">
-
-                                <i class="fa-brands fa-whatsapp"></i>
-
-                                Order on WhatsApp
-
-                            </button>
-
-                        </form>
-
-                    </div>
-
-                    <!-- ORDER SUMMARY -->
-
-                    <aside class="order-summary">
-
-                        <h2>
-                            <i class="fa-solid fa-calculator"></i>
-                            Order Summary
-                        </h2>
-
-                        <div class="summary-row">
-
-                            <span>Service</span>
-
-                            <strong id="summary-service">
-                                Not Selected
-                            </strong>
-
-                        </div>
-
-                        <div class="summary-row">
-
-                            <span>Rate</span>
-
-                            <strong id="summary-rate">
-                                ₹0
-                            </strong>
-
-                        </div>
-
-                        <div class="summary-row">
-
-                            <span>Quantity</span>
-
-                            <strong id="summary-quantity">
-                                1
-                            </strong>
-
-                        </div>
-
-                        <div class="summary-total">
-
-                            <span>Estimated Price</span>
-
-                            <h2 id="summary-total"
-                                aria-live="polite">
-                                ₹0
-                            </h2>
-
-                        </div>
-
-                        <p class="order-note">
-
-                            <i class="fa-solid fa-circle-info"></i>
-
-                            This is an estimated price.
-                            The final quotation will be
-                            confirmed on WhatsApp.
-
-                        </p>
-
-                        <div class="order-benefits">
-
-                            <h3>Why StudySupport?</h3>
-
-                            <ul class="service-features">
-
-                                <li>Affordable pricing</li>
-
-                                <li>Customized formatting</li>
-
-                                <li>Direct WhatsApp communication</li>
-
-                                <li>Quotation before confirmation</li>
-
-                            </ul>
-
-                        </div>
-
-                    </aside>
-
-                </div>
+                <p class="section-description">
+                    Select your services, review pricing
+                    and confirm your order.
+                </p>
 
             </div>
 
-        </section>
+            <form id="order-form" class="checkout-grid">
 
-    </main>
+                <!-- CARD 1: CUSTOMER INFORMATION -->
+
+                <div class="checkout-card">
+
+                    <h2>
+                        <i class="fa-solid fa-user"></i>
+                        Customer Information
+                    </h2>
+
+                    <div class="form-group">
+
+                        <label for="customer-name">
+                            Full Name *
+                        </label>
+
+                        <input type="text"
+                               id="customer-name"
+                               placeholder="Enter your full name"
+                               maxlength="80"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="customer-phone">
+                            WhatsApp Number *
+                        </label>
+
+                        <input type="tel"
+                               id="customer-phone"
+                               placeholder="Enter 10-digit number"
+                               pattern="[6-9][0-9]{9}"
+                               maxlength="10"
+                               inputmode="numeric"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="order-service">
+                            Select Service
+                        </label>
+
+                        <select id="order-service">
+
+                            <option value="">
+                                Choose a service
+                            </option>
+
+                            <option value="handwritten">
+                                Handwritten Notes - ₹15/page
+                            </option>
+
+                            <option value="typing">
+                                Document Typing - ₹10/page
+                            </option>
+
+                            <option value="ppt">
+                                PPT Design - ₹25/slide
+                            </option>
+
+                            <option value="report">
+                                Report Formatting - ₹200/report
+                            </option>
+
+                            <option value="pdf">
+                                PDF Editing - ₹25/request
+                            </option>
+
+                            <option value="proofreading">
+                                Proofreading - ₹10/page
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="order-quantity"
+                               id="quantity-label">
+                            Quantity
+                        </label>
+
+                        <input type="number"
+                               id="order-quantity"
+                               min="1"
+                               max="10000"
+                               step="1"
+                               value="1">
+
+                    </div>
+
+                    <div class="service-estimate">
+
+                        <span>Estimated Service Amount</span>
+
+                        <h3 id="service-amount">₹0</h3>
+
+                    </div>
+
+                    <button type="button"
+                            id="add-to-cart"
+                            class="btn btn-primary">
+
+                        <i class="fa-solid fa-plus"></i>
+                        Add to Order
+
+                    </button>
+
+                    <p id="cart-feedback"
+                       role="status"></p>
+
+                    <div class="form-group">
+
+                        <label for="order-deadline">
+                            Delivery Deadline *
+                        </label>
+
+                        <input type="date"
+                               id="order-deadline"
+                               required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="order-requirements">
+                            Additional Requirements
+                        </label>
+
+                        <textarea id="order-requirements"
+                                  rows="5"
+                                  maxlength="1000"
+                                  placeholder="Enter subject, formatting and other requirements"></textarea>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CARD 2: ORDER SUMMARY -->
+
+                <aside class="checkout-card checkout-summary">
+
+                    <h2>
+                        <i class="fa-solid fa-receipt"></i>
+                        Order Summary
+                    </h2>
+
+                    <div class="checkout-row">
+
+                        <span>Order ID</span>
+
+                        <strong id="order-id">
+                            Pending
+                        </strong>
+
+                    </div>
+
+                    <!-- CART TABLE -->
+
+                    <div class="cart-table-wrapper">
+
+                        <table class="cart-table">
+
+                            <thead>
+
+                                <tr>
+                                    <th>Service</th>
+                                    <th>Rate</th>
+                                    <th>Qty</th>
+                                    <th>Amount</th>
+                                    <th>Action</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="cart-items">
+
+                                <tr>
+
+                                    <td colspan="5"
+                                        class="empty-cart">
+                                        No services added yet.
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="checkout-row">
+
+                        <span>Total Services</span>
+
+                        <strong id="cart-count">0</strong>
+
+                    </div>
+
+                    <div class="checkout-row">
+
+                        <span>Subtotal</span>
+
+                        <strong id="cart-subtotal">₹0</strong>
+
+                    </div>
+
+                    <div class="checkout-row">
+
+                        <span>Additional Charges</span>
+
+                        <strong>To be confirmed</strong>
+
+                    </div>
+
+                    <div class="checkout-total">
+
+                        <span>Estimated Order Total</span>
+
+                        <h2 id="cart-total"
+                            aria-live="polite">₹0</h2>
+
+                    </div>
+
+
+                    <!-- PAYMENT INFORMATION -->
+
+                    <div class="payment-section">
+
+                        <h3>
+                            <i class="fa-solid fa-wallet"></i>
+                            Payment Details
+                        </h3>
+
+                        <div class="checkout-row">
+
+                            <span>Payment Method</span>
+
+                            <strong>UPI</strong>
+
+                        </div>
+
+                        <div class="checkout-row">
+
+                            <span>Advance Amount</span>
+
+                            <strong>To be confirmed</strong>
+
+                        </div>
+
+                        <div class="checkout-row">
+
+                            <span>Payment Status</span>
+
+                            <strong class="payment-pending">
+                                Pending
+                            </strong>
+
+                        </div>
+
+                        <div class="upi-methods">
+
+                            <span>Google Pay</span>
+                            <span>PhonePe</span>
+                            <span>Paytm</span>
+                            <span>BHIM</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- WHATSAPP BUTTON -->
+
+                    <button type="submit"
+                            class="btn whatsapp-btn"
+                            id="place-order">
+
+                        <i class="fa-brands fa-whatsapp"></i>
+
+                        <span id="place-order-text">
+                            Place Order on WhatsApp
+                        </span>
+
+                    </button>
+
+
+                    <!-- UPI BUTTON -->
+
+                    <button type="button"
+                            class="btn upi-btn"
+                            id="pay-upi"
+                            disabled>
+
+                        <i class="fa-solid fa-lock"></i>
+                        Pay via UPI
+
+                    </button>
+
+                    <p class="payment-note">
+                        Payment link will be provided after
+                        final quotation and advance amount
+                        are confirmed on WhatsApp.
+                    </p>
+
+                    <div class="checkout-notice">
+
+                        <i class="fa-solid fa-circle-info"></i>
+
+                        <p>
+                            Prices are estimated. Final charges
+                            depend on complexity, materials
+                            and delivery requirements.
+                        </p>
+
+                    </div>
+
+                    <div class="order-benefits">
+
+                        <h3>Why StudySupport?</h3>
+
+                        <ul class="service-features">
+
+                            <li>Affordable pricing</li>
+                            <li>Professional formatting</li>
+                            <li>Multiple services in one order</li>
+                            <li>Flexible advance payment</li>
+                            <li>Direct WhatsApp communication</li>
+
+                        </ul>
+
+                    </div>
+
+                </aside>
+
+            </form>
+
+        </div>
+
+    </section>
+
+</main>
 
     <!-- FOOTER -->
 

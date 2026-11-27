@@ -220,166 +220,6 @@ if (imageModal && modalImage && modalCaption && modalClose) {
 
 
 // ========================================
-// AUTOMATIC ORDER PRICE CALCULATOR
-// ========================================
-
-const orderServices = {
-    handwritten: {
-        name: "Handwritten Notes",
-        rate: 15,
-        unit: "page"
-    },
-
-    typing: {
-        name: "Document Typing",
-        rate: 10,
-        unit: "page"
-    },
-
-    ppt: {
-        name: "PPT Design",
-        rate: 25,
-        unit: "slide"
-    },
-
-    report: {
-        name: "Project Report Formatting",
-        rate: 200,
-        unit: "report"
-    },
-
-    pdf: {
-        name: "PDF Editing",
-        rate: 25,
-        unit: "request"
-    },
-
-    proofreading: {
-        name: "Proofreading",
-        rate: 10,
-        unit: "page"
-    }
-};
-
-const orderForm = document.getElementById("order-form");
-const orderService = document.getElementById("order-service");
-const orderQuantity = document.getElementById("order-quantity");
-
-const quantityLabel = document.getElementById("quantity-label");
-const summaryService = document.getElementById("summary-service");
-const summaryRate = document.getElementById("summary-rate");
-const summaryQuantity = document.getElementById("summary-quantity");
-const summaryTotal = document.getElementById("summary-total");
-
-function calculateOrderPrice() {
-
-    const service = orderServices[orderService.value];
-
-    const quantity = Number(orderQuantity.value);
-
-    const validQuantity =
-        Number.isInteger(quantity) &&
-        quantity >= 1 &&
-        quantity <= 10000;
-
-    if (!service) {
-
-        summaryService.textContent = "Not Selected";
-        summaryRate.textContent = "₹0";
-        summaryQuantity.textContent = validQuantity ? quantity : 0;
-        summaryTotal.textContent = "₹0";
-        quantityLabel.textContent = "Quantity *";
-
-        return;
-    }
-
-    const total = validQuantity
-        ? service.rate * quantity
-        : 0;
-
-    quantityLabel.textContent =
-        `Quantity (${service.unit}s) *`;
-
-    summaryService.textContent = service.name;
-
-    summaryRate.textContent =
-        `₹${service.rate}/${service.unit}`;
-
-    summaryQuantity.textContent = validQuantity
-        ? `${quantity} ${service.unit}${quantity === 1 ? "" : "s"}`
-        : "Invalid quantity";
-
-    summaryTotal.textContent =
-        `₹${total.toLocaleString("en-IN")}`;
-}
-
-
-// ========================================
-// INITIALIZE ORDER PAGE
-// ========================================
-
-if (orderForm && orderService && orderQuantity &&
-    quantityLabel && summaryService && summaryRate &&
-    summaryQuantity && summaryTotal) {
-
-    orderService.addEventListener(
-        "change", calculateOrderPrice
-    );
-
-    orderQuantity.addEventListener(
-        "input", calculateOrderPrice
-    );
-
-    // Automatic service selection from Pricing page
-
-    const params = new URLSearchParams(
-        window.location.search
-    );
-
-    let selectedService = params.get("service");
-
-    // Support the Study Support service link
-
-    if (selectedService === "study") {
-        selectedService = "proofreading";
-    }
-
-    if (Object.hasOwn(orderServices, selectedService)) {
-
-        orderService.value = selectedService;
-
-    }
-
-    // Prevent past delivery dates
-
-    const deadlineInput =
-        document.getElementById("order-deadline");
-
-    if (deadlineInput) {
-
-        const today = new Date();
-
-        const year = today.getFullYear();
-        const month = String(today.getMonth() + 1)
-            .padStart(2, "0");
-        const day = String(today.getDate())
-            .padStart(2, "0");
-
-        deadlineInput.min = `${year}-${month}-${day}`;
-
-    }
-
-    calculateOrderPrice();
-
-    // Temporary protection until WhatsApp integration
-    
-
-}
-
-
-// ========================================
-// WHATSAPP ORDER INTEGRATION
-// ========================================
 
 // Replace with your business WhatsApp number
 const businessWhatsApp = "918401985669";
@@ -452,3 +292,385 @@ Thank you!`;
 
 }
 
+
+// ========================================
+// SHOPPING CART AND ORDER CALCULATION
+// ========================================
+
+(() => {
+
+    const orderForm = document.getElementById("order-form");
+
+    if (!orderForm) return;
+
+    const services = {
+        handwritten: {
+            name: "Handwritten Notes",
+            rate: 15,
+            unit: "page"
+        },
+
+        typing: {
+            name: "Document Typing",
+            rate: 10,
+            unit: "page"
+        },
+
+        ppt: {
+            name: "PPT Design",
+            rate: 25,
+            unit: "slide"
+        },
+
+        report: {
+            name: "Report Formatting",
+            rate: 200,
+            unit: "report"
+        },
+
+        pdf: {
+            name: "PDF Editing",
+            rate: 25,
+            unit: "request"
+        },
+
+        proofreading: {
+            name: "Proofreading",
+            rate: 10,
+            unit: "page"
+        }
+    };
+
+    const serviceInput =
+        document.getElementById("order-service");
+
+    const quantityInput =
+        document.getElementById("order-quantity");
+
+    const quantityLabel =
+        document.getElementById("quantity-label");
+
+    const serviceAmount =
+        document.getElementById("service-amount");
+
+    const addButton =
+        document.getElementById("add-to-cart");
+
+    const cartItems =
+        document.getElementById("cart-items");
+
+    const cartCount =
+        document.getElementById("cart-count");
+
+    const cartSubtotal =
+        document.getElementById("cart-subtotal");
+
+    const cartTotal =
+        document.getElementById("cart-total");
+
+    const feedback =
+        document.getElementById("cart-feedback");
+
+    const placeOrderText =
+        document.getElementById("place-order-text");
+
+    const orderId =
+        document.getElementById("order-id");
+
+    let cart = [];
+
+    function formatPrice(amount) {
+        return "₹" + amount.toLocaleString("en-IN");
+    }
+
+    function validQuantity(quantity) {
+        return Number.isInteger(quantity) &&
+               quantity >= 1 &&
+               quantity <= 10000;
+    }
+
+
+    // ========================================
+    // INDIVIDUAL SERVICE CALCULATION
+    // ========================================
+
+    function calculateServiceAmount() {
+
+        const service = services[serviceInput.value];
+
+        const quantity = Number(quantityInput.value);
+
+        if (!service) {
+
+            serviceAmount.textContent = "₹0";
+            quantityLabel.textContent = "Quantity";
+
+            return;
+        }
+
+        quantityLabel.textContent =
+            `Quantity (${service.unit}s)`;
+
+        const amount = validQuantity(quantity)
+            ? service.rate * quantity
+            : 0;
+
+        serviceAmount.textContent =
+            formatPrice(amount);
+
+    }
+
+    serviceInput.addEventListener(
+        "change",
+        calculateServiceAmount
+    );
+
+    quantityInput.addEventListener(
+        "input",
+        calculateServiceAmount
+    );
+
+
+    // ========================================
+    // ADD SERVICE TO CART
+    // ========================================
+
+    addButton.addEventListener("click", () => {
+
+        const key = serviceInput.value;
+
+        const service = services[key];
+
+        const quantity = Number(quantityInput.value);
+
+        if (!service) {
+
+            feedback.textContent =
+                "Please select a service.";
+
+            return;
+        }
+
+        if (!validQuantity(quantity)) {
+
+            feedback.textContent =
+                "Please enter a valid quantity.";
+
+            return;
+        }
+
+        const existingItem = cart.find(
+            item => item.key === key
+        );
+
+        if (existingItem) {
+
+            if (existingItem.quantity + quantity > 10000) {
+
+                feedback.textContent =
+                    "Maximum quantity is 10,000.";
+
+                return;
+            }
+
+            existingItem.quantity += quantity;
+
+        } else {
+
+            cart.push({
+                key: key,
+                name: service.name,
+                rate: service.rate,
+                unit: service.unit,
+                quantity: quantity
+            });
+
+        }
+
+        feedback.textContent =
+            service.name + " added successfully!";
+
+        renderCart();
+
+    });
+
+
+    // ========================================
+    // ORDER SUMMARY TABLE
+    // ========================================
+
+    function renderCart() {
+
+        cartItems.innerHTML = "";
+
+        let total = 0;
+
+        if (cart.length === 0) {
+
+            cartItems.innerHTML = `
+                <tr>
+                    <td colspan="5" class="empty-cart">
+                        No services added yet.
+                    </td>
+                </tr>
+            `;
+
+        }
+
+        cart.forEach((item, index) => {
+
+            const amount = item.rate * item.quantity;
+
+            total += amount;
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${item.name}</td>
+
+                <td>
+                    ${formatPrice(item.rate)}
+                    /${item.unit}
+                </td>
+
+                <td>${item.quantity}</td>
+
+                <td>${formatPrice(amount)}</td>
+
+                <td>
+                    <button type="button"
+                            class="remove-item"
+                            data-index="${index}"
+                            aria-label="Remove ${item.name}">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                    </button>
+                </td>
+            `;
+
+            cartItems.appendChild(row);
+
+        });
+
+        cartCount.textContent = cart.length;
+
+        cartSubtotal.textContent = formatPrice(total);
+
+        cartTotal.textContent = formatPrice(total);
+
+        placeOrderText.textContent =
+            `Place Order — ${formatPrice(total)}`;
+
+        if (cart.length > 0 &&
+            orderId.textContent.trim() === "Pending") {
+
+            orderId.textContent = generateOrderId();
+
+        }
+
+    }
+
+
+    // ========================================
+    // REMOVE SERVICE
+    // ========================================
+
+    cartItems.addEventListener("click", event => {
+
+        const button =
+            event.target.closest(".remove-item");
+
+        if (!button) return;
+
+        const index = Number(button.dataset.index);
+
+        cart.splice(index, 1);
+
+        feedback.textContent = "Service removed.";
+
+        renderCart();
+
+    });
+
+
+    // ========================================
+    // AUTOMATIC ORDER ID
+    // ========================================
+
+    function generateOrderId() {
+
+        const date = new Date();
+
+        const year = date.getFullYear();
+
+        const month = String(date.getMonth() + 1)
+            .padStart(2, "0");
+
+        const day = String(date.getDate())
+            .padStart(2, "0");
+
+        const random = Array.from(
+            crypto.getRandomValues(new Uint8Array(6)),
+            byte => byte.toString(16).padStart(2, "0")
+        ).join("").toUpperCase();
+
+        return `SS-${year}${month}${day}-${random}`;
+
+    }
+
+
+    // ========================================
+    // AUTOMATIC SERVICE SELECTION
+    // ========================================
+
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    let selectedService = params.get("service");
+
+    if (selectedService === "study") {
+        selectedService = "proofreading";
+    }
+
+    if (Object.hasOwn(services, selectedService)) {
+
+        serviceInput.value = selectedService;
+
+    }
+
+
+    // ========================================
+    // DELIVERY DEADLINE
+    // ========================================
+
+    const deadline =
+        document.getElementById("order-deadline");
+
+    const today = new Date();
+
+    deadline.min =
+        `${today.getFullYear()}-` +
+        `${String(today.getMonth() + 1).padStart(2, "0")}-` +
+        `${String(today.getDate()).padStart(2, "0")}`;
+
+
+    // Prevent submission until WhatsApp is updated
+
+    orderForm.addEventListener("submit", event => {
+
+        event.preventDefault();
+
+        alert("Order submission integration is pending.");
+
+    });
+
+
+    // INITIAL CALCULATION
+
+    calculateServiceAmount();
+
+    renderCart();
+
+})();

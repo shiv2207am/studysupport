@@ -1289,3 +1289,362 @@ body.modal-open {
     }
 
 }
+
+
+/* ========================================
+   PROFESSIONAL TWO CARD CHECKOUT
+======================================== */
+
+.order-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* TWO COLUMN LAYOUT */
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 30px;
+    align-items: start;
+    width: 100%;
+}
+
+/* BOTH CARDS */
+
+.checkout-card {
+    background: var(--charcoal);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    min-width: 0;
+}
+
+.checkout-card > h2 {
+    font-size: 24px;
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+}
+
+.checkout-card h2 i,
+.checkout-card h3 i {
+    color: var(--lime);
+    margin-right: 8px;
+}
+
+/* CUSTOMER INFORMATION */
+
+.checkout-card .form-group {
+    margin-bottom: 22px;
+}
+
+.checkout-card label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.checkout-card input,
+.checkout-card select,
+.checkout-card textarea {
+    width: 100%;
+    padding: 14px;
+    background: var(--midnight);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 14px;
+    color-scheme: dark;
+}
+
+.checkout-card input:focus,
+.checkout-card select:focus,
+.checkout-card textarea:focus {
+    outline: none;
+    border-color: var(--lime);
+}
+
+.checkout-card textarea {
+    resize: vertical;
+}
+
+/* SERVICE ESTIMATE */
+
+.service-estimate {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--midnight);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.service-estimate span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.service-estimate h3 {
+    color: var(--lime);
+    font-size: 24px;
+}
+
+#add-to-cart {
+    width: 100%;
+    cursor: pointer;
+    border: none;
+}
+
+#cart-feedback {
+    color: var(--lime);
+    font-size: 13px;
+    min-height: 22px;
+    margin: 10px 0 18px;
+}
+
+/* ORDER SUMMARY */
+
+.checkout-summary {
+    position: sticky;
+    top: 110px;
+}
+
+.checkout-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+}
+
+.checkout-row span {
+    color: var(--muted);
+}
+
+.checkout-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+#order-id {
+    color: var(--lime);
+    font-size: 13px;
+}
+
+/* ORDER SUMMARY TABLE */
+
+.cart-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 20px 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.cart-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.cart-table th {
+    background: var(--midnight);
+    color: var(--lime);
+    padding: 14px 10px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.cart-table td {
+    padding: 15px 10px;
+    border-top: 1px solid var(--border);
+    color: var(--white);
+}
+
+.cart-table th:not(:first-child),
+.cart-table td:not(:first-child) {
+    text-align: center;
+}
+
+.cart-table .empty-cart {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px 10px;
+}
+
+.remove-item {
+    background: transparent;
+    border: none;
+    color: #FF5555;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* TOTAL PRICE */
+
+.checkout-total {
+    background: var(--midnight);
+    border: 1px solid var(--lime);
+    border-radius: 12px;
+    padding: 25px;
+    margin: 25px 0;
+}
+
+.checkout-total span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.checkout-total h2 {
+    color: var(--lime);
+    font-size: 42px;
+    margin: 5px 0 0;
+}
+
+/* PAYMENT DETAILS */
+
+.payment-section {
+    margin: 25px 0;
+}
+
+.payment-section h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.payment-pending {
+    color: #EAB308;
+}
+
+.upi-methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0;
+}
+
+.upi-methods span {
+    background: var(--midnight);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 12px;
+}
+
+/* WHATSAPP BUTTON */
+
+.whatsapp-btn {
+    width: 100%;
+    background: #25D366;
+    color: #080B12;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.whatsapp-btn:hover {
+    background: #1EBE5D;
+}
+
+/* UPI BUTTON */
+
+.upi-btn {
+    width: 100%;
+    background: var(--cobalt);
+    color: var(--white);
+    border: none;
+    margin-top: 12px;
+    cursor: pointer;
+    gap: 10px;
+}
+
+.upi-btn:disabled {
+    background: var(--border);
+    color: var(--muted);
+    cursor: not-allowed;
+    box-shadow: none;
+    transform: none;
+}
+
+.payment-note {
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 12px;
+}
+
+/* IMPORTANT NOTICE */
+
+.checkout-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background: rgba(198, 255, 0, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.checkout-notice i {
+    color: var(--lime);
+    margin-top: 4px;
+}
+
+.checkout-notice p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1024px) {
+
+    .checkout-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .checkout-card {
+        padding: 22px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .checkout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-summary {
+        position: static;
+    }
+
+    .checkout-card {
+        padding: 20px;
+    }
+
+    .checkout-total h2 {
+        font-size: 36px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .checkout-card,
+    .checkout-card .btn {
+        transition: none;
+    }
+
+}
