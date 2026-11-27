@@ -909,3 +909,383 @@ body.modal-open {
     }
 
 }
+
+
+/* ========================================
+   25. ORDER PAGE
+======================================== */
+
+.order-heading {
+    text-align: center;
+}
+
+.order-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.order-form-card,
+.order-summary {
+    background: var(--charcoal);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+}
+
+.order-form-card h2,
+.order-summary h2 {
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.order-form-card h2 i,
+.order-summary h2 i {
+    color: var(--lime);
+    margin-right: 8px;
+}
+
+
+/* ========================================
+   26. ORDER FORM
+======================================== */
+
+.order-form-card .form-group {
+    margin-bottom: 22px;
+}
+
+.order-form-card label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.order-form-card input,
+.order-form-card select,
+.order-form-card textarea {
+    width: 100%;
+    padding: 14px;
+    background: var(--midnight);
+    color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 15px;
+    color-scheme: dark;
+}
+
+.order-form-card input:focus,
+.order-form-card select:focus,
+.order-form-card textarea:focus {
+    outline: none;
+    border-color: var(--lime);
+}
+
+.order-form-card textarea {
+    resize: vertical;
+}
+
+.order-privacy {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+
+/* ========================================
+   27. ORDER SUMMARY
+======================================== */
+
+.order-summary {
+    position: sticky;
+    top: 110px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.summary-row span {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.summary-row strong {
+    color: var(--white);
+    font-size: 15px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.summary-total {
+    background: var(--midnight);
+    border: 1px solid var(--lime);
+    border-radius: 12px;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.summary-total span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.summary-total h2 {
+    color: var(--lime);
+    font-size: 42px;
+    margin: 5px 0 0;
+}
+
+.order-note {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+.order-note i {
+    color: var(--lime);
+    margin-right: 5px;
+}
+
+.order-benefits {
+    border-top: 1px solid var(--border);
+    margin-top: 25px;
+    padding-top: 25px;
+}
+
+.order-benefits h3 {
+    font-size: 20px;
+}
+
+
+/* ========================================
+   28. WHATSAPP BUTTON
+======================================== */
+
+.whatsapp-btn {
+    width: 100%;
+    background: #25D366;
+    color: #080B12;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    gap: 10px;
+}
+
+.whatsapp-btn i {
+    font-size: 23px;
+}
+
+.whatsapp-btn:hover {
+    background: #1EBE5D;
+    box-shadow: 0 0 20px rgba(37, 211, 102, 0.3);
+    transform: translateY(-2px);
+}
+
+
+/* ========================================
+   29. ORDER PAGE RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1024px) {
+
+    .order-grid {
+        grid-template-columns: 1.2fr 1fr;
+        gap: 20px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .order-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .order-summary {
+        position: static;
+    }
+
+    .order-form-card,
+    .order-summary {
+        padding: 22px;
+    }
+
+    .summary-total h2 {
+        font-size: 36px;
+    }
+
+}
+
+
+
+/* ========================================
+   PROFESSIONAL PRICING CARDS
+======================================== */
+
+.pricing-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.pricing-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--charcoal);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.pricing-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--lime);
+    box-shadow: 0 10px 35px rgba(198, 255, 0, 0.08);
+}
+
+.pricing-card .service-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 60px;
+    height: 60px;
+    background: rgba(198, 255, 0, 0.08);
+    color: var(--lime);
+    font-size: 26px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.pricing-card h3 {
+    font-size: 23px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.price-label {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.pricing-card .price {
+    color: var(--lime);
+    font-family: var(--font-heading);
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+.pricing-card .price span {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.pricing-card .service-features {
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+    margin: 10px 0 30px;
+}
+
+.pricing-card .service-features li {
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.pricing-card .btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: auto;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.pricing-card .btn:hover {
+    box-shadow: 0 0 25px rgba(0, 71, 255, 0.35);
+}
+
+.pricing-notice {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: rgba(0, 71, 255, 0.07);
+    border: 1px solid rgba(0, 71, 255, 0.3);
+    padding: 22px;
+    margin-top: 35px;
+    border-radius: 12px;
+}
+
+.pricing-notice i {
+    color: #6695FF;
+    font-size: 22px;
+}
+
+.pricing-notice p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+
+    .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pricing-card {
+        padding: 25px;
+    }
+
+    .pricing-card .price {
+        font-size: 42px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pricing-card {
+        transition: none;
+    }
+
+    .pricing-card:hover {
+        transform: none;
+    }
+
+}

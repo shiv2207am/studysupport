@@ -1,0 +1,406 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080B12">
+
+    <title>Place Order | StudySupport</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="header">
+
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                StudySupport.
+            </a>
+
+            <button class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Toggle navigation"
+                    aria-controls="nav-links"
+                    aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+
+                <li><a href="index.html">Home</a></li>
+
+                <li><a href="services.html">Services</a></li>
+
+                <li><a href="pricing.html">Pricing</a></li>
+
+                <li><a href="samples.html">Samples</a></li>
+
+                <li>
+                    <a href="order.html" class="active"
+                       aria-current="page">Order</a>
+                </li>
+
+                <li><a href="contact.html">Contact</a></li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+    <!-- ORDER SECTION -->
+
+    <main>
+
+        <section class="section">
+
+            <div class="container">
+
+                <div class="order-heading">
+
+                    <span class="hero-tag">
+                        Let's Get Started
+                    </span>
+
+                    <h1 class="section-title">
+
+                        Place Your
+                        <span class="highlight">Order.</span>
+
+                    </h1>
+
+                    <p class="section-description">
+
+                        Select your service, check the estimated
+                        price and share your requirements on WhatsApp.
+
+                    </p>
+
+                    <p class="section-description" lang="hi">
+
+                        अपनी जरूरत बताएं और WhatsApp पर ऑर्डर करें।
+
+                    </p>
+
+                </div>
+
+                <div class="order-grid">
+
+                    <!-- ORDER FORM -->
+
+                    <div class="order-form-card">
+
+                        <h2>
+                            <i class="fa-solid fa-clipboard-list"></i>
+                            Order Details
+                        </h2>
+
+                        <form id="order-form">
+
+                            <div class="form-group">
+
+                                <label for="customer-name">
+                                    Full Name *
+                                </label>
+
+                                <input type="text"
+                                       id="customer-name"
+                                       placeholder="Enter your full name"
+                                       maxlength="80"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="customer-phone">
+                                    WhatsApp Number *
+                                </label>
+
+                                <input type="tel"
+                                       id="customer-phone"
+                                       placeholder="Enter 10-digit mobile number"
+                                       pattern="[6-9][0-9]{9}"
+                                       maxlength="10"
+                                       inputmode="numeric"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="order-service">
+                                    Select Service *
+                                </label>
+
+                                <select id="order-service" required>
+
+                                    <option value="">
+                                        Choose a service
+                                    </option>
+
+                                    <option value="handwritten">
+                                        Handwritten Notes
+                                    </option>
+
+                                    <option value="typing">
+                                        Document Typing
+                                    </option>
+
+                                    <option value="ppt">
+                                        PPT Design
+                                    </option>
+
+                                    <option value="report">
+                                        Project Report Formatting
+                                    </option>
+
+                                    <option value="pdf">
+                                        PDF Editing
+                                    </option>
+
+                                    <option value="proofreading">
+                                        Proofreading
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="order-quantity"
+                                       id="quantity-label">
+                                    Quantity *
+                                </label>
+
+                                <input type="number"
+                                       id="order-quantity"
+                                       min="1"
+                                       max="10000"
+                                       step="1"
+                                       value="1"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="order-deadline">
+                                    Delivery Deadline *
+                                </label>
+
+                                <input type="date"
+                                       id="order-deadline"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="order-requirements">
+                                    Additional Requirements
+                                </label>
+
+                                <textarea
+                                    id="order-requirements"
+                                    rows="5"
+                                    maxlength="1000"
+                                    placeholder="Describe your requirements here..."></textarea>
+
+                            </div>
+
+                            <p class="order-privacy">
+
+                                Your details will be included in
+                                a WhatsApp message. Review the
+                                message before sending it.
+
+                            </p>
+
+                            <button type="submit"
+                                    class="btn whatsapp-btn">
+
+                                <i class="fa-brands fa-whatsapp"></i>
+
+                                Order on WhatsApp
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <!-- ORDER SUMMARY -->
+
+                    <aside class="order-summary">
+
+                        <h2>
+                            <i class="fa-solid fa-calculator"></i>
+                            Order Summary
+                        </h2>
+
+                        <div class="summary-row">
+
+                            <span>Service</span>
+
+                            <strong id="summary-service">
+                                Not Selected
+                            </strong>
+
+                        </div>
+
+                        <div class="summary-row">
+
+                            <span>Rate</span>
+
+                            <strong id="summary-rate">
+                                ₹0
+                            </strong>
+
+                        </div>
+
+                        <div class="summary-row">
+
+                            <span>Quantity</span>
+
+                            <strong id="summary-quantity">
+                                1
+                            </strong>
+
+                        </div>
+
+                        <div class="summary-total">
+
+                            <span>Estimated Price</span>
+
+                            <h2 id="summary-total"
+                                aria-live="polite">
+                                ₹0
+                            </h2>
+
+                        </div>
+
+                        <p class="order-note">
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            This is an estimated price.
+                            The final quotation will be
+                            confirmed on WhatsApp.
+
+                        </p>
+
+                        <div class="order-benefits">
+
+                            <h3>Why StudySupport?</h3>
+
+                            <ul class="service-features">
+
+                                <li>Affordable pricing</li>
+
+                                <li>Customized formatting</li>
+
+                                <li>Direct WhatsApp communication</li>
+
+                                <li>Quotation before confirmation</li>
+
+                            </ul>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-grid">
+
+                <div>
+
+                    <h3 class="logo">StudySupport.</h3>
+
+                    <p>
+                        Professional documentation and
+                        learning support for students.
+                    </p>
+
+                </div>
+
+                <div>
+
+                    <h3>Quick Links</h3>
+
+                    <ul>
+
+                        <li><a href="index.html">Home</a></li>
+
+                        <li><a href="services.html">Services</a></li>
+
+                        <li><a href="pricing.html">Pricing</a></li>
+
+                        <li><a href="samples.html">Samples</a></li>
+
+                    </ul>
+
+                </div>
+
+                <div>
+
+                    <h3>Support</h3>
+
+                    <ul>
+
+                        <li><a href="contact.html">Contact Us</a></li>
+
+                        <li><a href="order.html">Place an Order</a></li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; 2026 StudySupport.
+                    All Rights Reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
