@@ -216,3 +216,165 @@ if (imageModal && modalImage && modalCaption && modalClose) {
     });
 
 }
+
+
+
+// ========================================
+// AUTOMATIC ORDER PRICE CALCULATOR
+// ========================================
+
+const orderServices = {
+    handwritten: {
+        name: "Handwritten Notes",
+        rate: 15,
+        unit: "page"
+    },
+
+    typing: {
+        name: "Document Typing",
+        rate: 10,
+        unit: "page"
+    },
+
+    ppt: {
+        name: "PPT Design",
+        rate: 25,
+        unit: "slide"
+    },
+
+    report: {
+        name: "Project Report Formatting",
+        rate: 200,
+        unit: "report"
+    },
+
+    pdf: {
+        name: "PDF Editing",
+        rate: 25,
+        unit: "request"
+    },
+
+    proofreading: {
+        name: "Proofreading",
+        rate: 10,
+        unit: "page"
+    }
+};
+
+const orderForm = document.getElementById("order-form");
+const orderService = document.getElementById("order-service");
+const orderQuantity = document.getElementById("order-quantity");
+
+const quantityLabel = document.getElementById("quantity-label");
+const summaryService = document.getElementById("summary-service");
+const summaryRate = document.getElementById("summary-rate");
+const summaryQuantity = document.getElementById("summary-quantity");
+const summaryTotal = document.getElementById("summary-total");
+
+function calculateOrderPrice() {
+
+    const service = orderServices[orderService.value];
+
+    const quantity = Number(orderQuantity.value);
+
+    const validQuantity =
+        Number.isInteger(quantity) &&
+        quantity >= 1 &&
+        quantity <= 10000;
+
+    if (!service) {
+
+        summaryService.textContent = "Not Selected";
+        summaryRate.textContent = "₹0";
+        summaryQuantity.textContent = validQuantity ? quantity : 0;
+        summaryTotal.textContent = "₹0";
+        quantityLabel.textContent = "Quantity *";
+
+        return;
+    }
+
+    const total = validQuantity
+        ? service.rate * quantity
+        : 0;
+
+    quantityLabel.textContent =
+        `Quantity (${service.unit}s) *`;
+
+    summaryService.textContent = service.name;
+
+    summaryRate.textContent =
+        `₹${service.rate}/${service.unit}`;
+
+    summaryQuantity.textContent = validQuantity
+        ? `${quantity} ${service.unit}${quantity === 1 ? "" : "s"}`
+        : "Invalid quantity";
+
+    summaryTotal.textContent =
+        `₹${total.toLocaleString("en-IN")}`;
+}
+
+
+// ========================================
+// INITIALIZE ORDER PAGE
+// ========================================
+
+if (orderForm && orderService && orderQuantity &&
+    quantityLabel && summaryService && summaryRate &&
+    summaryQuantity && summaryTotal) {
+
+    orderService.addEventListener(
+        "change", calculateOrderPrice
+    );
+
+    orderQuantity.addEventListener(
+        "input", calculateOrderPrice
+    );
+
+    // Automatic service selection from Pricing page
+
+    const params = new URLSearchParams(
+        window.location.search
+    );
+
+    let selectedService = params.get("service");
+
+    // Support the Study Support service link
+
+    if (selectedService === "study") {
+        selectedService = "proofreading";
+    }
+
+    if (Object.hasOwn(orderServices, selectedService)) {
+
+        orderService.value = selectedService;
+
+    }
+
+    // Prevent past delivery dates
+
+    const deadlineInput =
+        document.getElementById("order-deadline");
+
+    if (deadlineInput) {
+
+        const today = new Date();
+
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1)
+            .padStart(2, "0");
+        const day = String(today.getDate())
+            .padStart(2, "0");
+
+        deadlineInput.min = `${year}-${month}-${day}`;
+
+    }
+
+    calculateOrderPrice();
+
+    // Temporary protection until WhatsApp integration
+
+    orderForm.addEventListener("submit", event => {
+        event.preventDefault();
+    });
+
+}
