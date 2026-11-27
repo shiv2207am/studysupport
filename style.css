@@ -1,0 +1,609 @@
+/* ========================================
+   1. GOOGLE FONTS
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap');
+
+/* ========================================
+   2. THEME VARIABLES
+======================================== */
+
+:root {
+    --midnight: #080B12;
+    --cobalt: #0047FF;
+    --lime: #C6FF00;
+    --charcoal: #141923;
+    --white: #F5F7FA;
+    --muted: #9CA3AF;
+    --border: #252B36;
+
+    --font-heading: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', 'Noto Sans Devanagari', sans-serif;
+
+    --radius: 16px;
+    --transition: 0.3s ease;
+}
+
+/* ========================================
+   3. GLOBAL RESET
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--midnight);
+    color: var(--white);
+    font-family: var(--font-body);
+    line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    line-height: 1.2;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--lime);
+    color: var(--midnight);
+}
+
+:focus-visible {
+    outline: 2px solid var(--lime);
+    outline-offset: 5px;
+}
+
+/* ========================================
+   4. COMMON LAYOUT
+======================================== */
+
+.container {
+    width: 90%;
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.section {
+    padding: 90px 0;
+}
+
+.highlight {
+    color: var(--lime);
+}
+
+.section-title {
+    font-size: clamp(28px, 4vw, 42px);
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.section-description {
+    color: var(--muted);
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+/* ========================================
+   5. GLASSMORPHISM NAVIGATION
+======================================== */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8, 11, 18, 0.85);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--lime);
+    letter-spacing: -1px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--lime);
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--white);
+    font-size: 28px;
+}
+
+/* ========================================
+   6. BUTTONS
+======================================== */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--cobalt);
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(0, 71, 255, 0.45);
+}
+
+.btn-secondary {
+    background: transparent;
+    border-color: var(--lime);
+    color: var(--lime);
+}
+
+.btn-secondary:hover {
+    background: var(--lime);
+    color: var(--midnight);
+}
+
+.btn-dark {
+    background: var(--midnight);
+    color: var(--lime);
+}
+
+/* ========================================
+   7. HERO SECTION
+======================================== */
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 70px 0;
+    background: radial-gradient(
+        ellipse at top right,
+        rgba(0, 71, 255, 0.15),
+        transparent 60%
+    );
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-tag {
+    display: inline-block;
+    color: var(--lime);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    font-size: clamp(42px, 6vw, 76px);
+    font-weight: 700;
+    letter-spacing: -2px;
+    margin-bottom: 24px;
+}
+
+.hero-content p {
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-image {
+    position: relative;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    box-shadow: 0 0 45px rgba(0, 71, 255, 0.15);
+}
+
+/* ========================================
+   8. SERVICE CARDS
+======================================== */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.service-card {
+    background: var(--charcoal);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+    transition: var(--transition);
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--cobalt);
+    box-shadow: 0 0 25px rgba(0, 71, 255, 0.15);
+}
+
+.service-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    background: rgba(198, 255, 0, 0.08);
+    color: var(--lime);
+    border-radius: 12px;
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.service-link {
+    color: var(--lime);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ========================================
+   9. HOW IT WORKS
+======================================== */
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.step-card {
+    text-align: center;
+    padding: 25px;
+}
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    border: 1px solid var(--lime);
+    border-radius: 50%;
+    color: var(--lime);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.step-card h3 {
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* ========================================
+   10. CALL TO ACTION
+======================================== */
+
+.cta-box {
+    background: var(--lime);
+    color: var(--midnight);
+    border-radius: 24px;
+    padding: 60px 30px;
+    text-align: center;
+}
+
+.cta-box h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    margin-bottom: 15px;
+}
+
+.cta-box p {
+    margin-bottom: 25px;
+}
+
+/* ========================================
+   11. FORM ELEMENTS
+======================================== */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    background: var(--charcoal);
+    color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    font: inherit;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: var(--cobalt);
+    box-shadow: 0 0 0 3px rgba(0, 71, 255, 0.2);
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+/* ========================================
+   12. FOOTER
+======================================== */
+
+.footer {
+    background: #05070C;
+    border-top: 1px solid var(--border);
+    padding: 55px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer h3 {
+    margin-bottom: 15px;
+}
+
+.footer p,
+.footer a {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.footer a:hover {
+    color: var(--lime);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ========================================
+   13. ANIMATIONS
+======================================== */
+
+.fade-in {
+    animation: fadeIn 0.8s ease both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   14. TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 1024px) {
+
+    .hero-grid {
+        gap: 35px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ========================================
+   15. MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+
+    .section {
+        padding: 60px 0;
+    }
+
+    .navbar {
+        min-height: 70px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: var(--midnight);
+        flex-direction: column;
+        padding: 25px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 60px 0;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image img {
+        height: 350px;
+    }
+
+    .services-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .hero-image img {
+        height: 280px;
+    }
+
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .cta-box {
+        padding: 40px 20px;
+    }
+}
+
+/* Accessibility: reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
