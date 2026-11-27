@@ -372,9 +372,83 @@ if (orderForm && orderService && orderQuantity &&
     calculateOrderPrice();
 
     // Temporary protection until WhatsApp integration
+    
 
-    orderForm.addEventListener("submit", event => {
+}
+
+
+// ========================================
+// WHATSAPP ORDER INTEGRATION
+// ========================================
+
+// Replace with your business WhatsApp number
+const businessWhatsApp = "918401985669";
+
+if (orderForm) {
+
+    orderForm.addEventListener("submit", function (event) {
+
         event.preventDefault();
+
+        if (!orderForm.reportValidity()) return;
+
+        const customerName = document
+            .getElementById("customer-name").value.trim();
+
+        const customerPhone = document
+            .getElementById("customer-phone").value.trim();
+
+        const service = orderServices[orderService.value];
+
+        const quantity = Number(orderQuantity.value);
+
+        const deadline = document
+            .getElementById("order-deadline").value;
+
+        const requirements = document
+            .getElementById("order-requirements").value.trim();
+
+        if (!customerName || !service ||
+            !Number.isInteger(quantity) ||
+            quantity < 1 || quantity > 10000) {
+
+            alert("Please enter valid order details.");
+            return;
+        }
+
+        if (!/^91[6-9]\d{9}$/.test(businessWhatsApp)) {
+            alert("Business WhatsApp number is not configured.");
+            return;
+        }
+
+        const total = service.rate * quantity;
+
+        const message = `*STUDYSUPPORT - NEW ORDER REQUEST*
+
+*Customer Details*
+Name: ${customerName}
+WhatsApp: +91${customerPhone}
+
+*Order Details*
+Service: ${service.name}
+Quantity: ${quantity} ${service.unit}(s)
+Rate: ₹${service.rate}/${service.unit}
+Estimated Total: ₹${total}
+Delivery Deadline: ${deadline}
+
+*Additional Requirements*
+${requirements || "Not specified"}
+
+Please confirm the final quotation and availability.
+
+Thank you!`;
+
+        const whatsappURL =
+            `https://wa.me/${businessWhatsApp}?text=${encodeURIComponent(message)}`;
+
+        window.location.href = whatsappURL;
+
     });
 
 }
+
