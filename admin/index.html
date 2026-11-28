@@ -1,13 +1,12 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080B12">
 
     <title>Admin Dashboard | StudySupport</title>
 
@@ -15,61 +14,208 @@
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
 </head>
 
 <body>
 
-    <!-- ADMIN LOGIN -->
+    <!-- PREMIUM ADMIN LOGIN -->
 
     <section id="login-section" class="login-section">
 
-        <div class="login-card">
+        <div class="login-background"></div>
 
-            <h1 class="logo">StudySupport.</h1>
+        <div class="login-topbar">
 
-            <div class="login-icon">
+            <a href="../index.html" class="login-brand">
+                StudySupport<span>.</span>
+            </a>
+
+            <div class="portal-label">
                 <i class="fa-solid fa-shield-halved"></i>
+                ADMIN PORTAL
             </div>
 
-            <h2>Admin Login</h2>
+        </div>
 
-            <p>Sign in to manage your business.</p>
 
-            <form id="login-form">
+        <div class="login-layout">
 
-                <label>Email Address</label>
+            <!-- LEFT SIDE -->
 
-                <input type="email"
-                       id="admin-email"
-                       placeholder="Enter admin email"
-                       required>
+            <div class="login-visual">
 
-                <label>Password</label>
+                <div class="security-animation"
+                     aria-hidden="true">
 
-                <input type="password"
-                       id="admin-password"
-                       placeholder="Enter password"
-                       required>
+                    <div class="orbit orbit-one">
+                        <span></span>
+                    </div>
 
-                <button type="submit"
-                        class="primary-btn">
+                    <div class="orbit orbit-two">
+                        <span></span>
+                    </div>
 
-                    <i class="fa-solid fa-lock"></i>
-                    Login to Dashboard
+                    <div class="orbit orbit-three"></div>
 
-                </button>
+                    <div class="security-core">
 
-                <p id="login-error" role="alert"></p>
+                        <i class="fa-solid fa-shield-halved"></i>
 
-            </form>
+                    </div>
+
+                </div>
+
+                <div class="visual-tag">
+
+                    <span></span>
+
+                    ADMIN CONTROL CENTRE
+
+                </div>
+
+                <h1>
+                    Your business.<br>
+                    <span>In control.</span>
+                </h1>
+
+                <p>
+                    Manage your orders, payments and customer
+                    requests from one central workspace.
+                </p>
+
+                <div class="login-features">
+
+                    <div>
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        Order Management
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-wallet"></i>
+                        Payment Verification
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-chart-simple"></i>
+                        Business Overview
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT SIDE -->
+
+            <div class="login-card">
+
+                <div class="login-access-icon">
+
+                    <i class="fa-solid fa-fingerprint"></i>
+
+                </div>
+
+                <span class="login-small-label">
+                    ADMINISTRATOR ACCESS
+                </span>
+
+                <h2>Welcome back.</h2>
+
+                <p>Sign in to access your admin dashboard.</p>
+
+                <form id="login-form">
+
+                    <label for="admin-email">
+                        Admin Email
+                    </label>
+
+                    <div class="login-input-wrapper">
+
+                        <i class="fa-regular fa-envelope"></i>
+
+                        <input type="email"
+                               id="admin-email"
+                               placeholder="Enter admin email"
+                               autocomplete="username"
+                               required>
+
+                    </div>
+
+
+                    <label for="admin-password">
+                        Password
+                    </label>
+
+                    <div class="login-input-wrapper password-wrapper">
+
+                        <i class="fa-solid fa-lock"></i>
+
+                        <input type="password"
+                               id="admin-password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+
+                    </div>
+
+
+                    <button type="submit"
+                            class="primary-btn login-submit">
+
+                        <i class="fa-solid fa-right-to-bracket"></i>
+
+                        Access Dashboard
+
+                    </button>
+
+                    <button type="button"
+                            id="toggle-password"
+                            class="password-toggle"
+                            aria-label="Show password"
+                            aria-pressed="false">
+
+                        <i class="fa-regular fa-eye"></i>
+                        <span>Show password</span>
+
+                    </button>
+
+                    <p id="login-error" role="alert"></p>
+
+                </form>
+
+
+                <div class="login-security-note">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <span>
+                        Restricted to authorized administrators.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="login-footer">
+
+            <span>
+                &copy; 2026 StudySupport.
+            </span>
+
+            <span>
+                <i class="fa-solid fa-lock"></i>
+                Administrator Workspace
+            </span>
 
         </div>
 
     </section>
 
 
-    <!-- ADMIN DASHBOARD -->
+    <!-- EXISTING ADMIN DASHBOARD -->
 
     <div id="dashboard" hidden>
 
@@ -99,7 +245,9 @@
 
                 <h1>Dashboard Overview</h1>
 
-                <p>Manage customer orders and payment approvals.</p>
+                <p>
+                    Manage customer orders and payment approvals.
+                </p>
 
             </div>
 
@@ -151,15 +299,18 @@
             </div>
 
 
-            <!-- ORDERS -->
+            <!-- CUSTOMER ORDERS -->
 
             <section class="dashboard-card">
 
                 <div class="section-heading">
 
                     <h2>
+
                         <i class="fa-solid fa-list"></i>
+
                         Customer Orders
+
                     </h2>
 
                     <span class="live-indicator">
@@ -182,15 +333,21 @@
             <section class="dashboard-card">
 
                 <h2>
+
                     <i class="fa-solid fa-receipt"></i>
+
                     Payment Submissions
+
                 </h2>
 
-            <p class="verification-instruction">
-                <i class="fa-solid fa-shield-halved"></i>
-                 Verify the transaction in your Slice account
-                 before approving any payment.
-            </p>
+                <p class="verification-instruction">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    Verify the transaction in your Slice account
+                    before approving any payment.
+
+                </p>
 
                 <div id="payment-submissions">
 
@@ -201,13 +358,16 @@
             </section>
 
 
-            <!-- PAYMENT RECORDS -->
+            <!-- VERIFIED PAYMENT RECORDS -->
 
             <section class="dashboard-card">
 
                 <h2>
+
                     <i class="fa-solid fa-wallet"></i>
+
                     Verified Payment Records
+
                 </h2>
 
                 <div class="table-wrapper">
@@ -217,10 +377,12 @@
                         <thead>
 
                             <tr>
+
                                 <th>Order ID</th>
                                 <th>Transaction ID</th>
                                 <th>Amount</th>
                                 <th>Status</th>
+
                             </tr>
 
                         </thead>
@@ -228,9 +390,11 @@
                         <tbody id="payment-records">
 
                             <tr>
+
                                 <td colspan="4">
                                     No verified payments yet.
                                 </td>
+
                             </tr>
 
                         </tbody>
@@ -245,7 +409,105 @@
 
     </div>
 
+
+    <!-- EXISTING FIREBASE ADMIN LOGIC -->
+
     <script type="module" src="admin.js"></script>
+
+
+    <!-- LOGIN INTERFACE INTERACTIONS -->
+
+    <script>
+
+        (() => {
+
+            const form = document.getElementById("login-form");
+
+            const password = document.getElementById("admin-password");
+
+            const toggle = document.getElementById("toggle-password");
+
+            const submit = form.querySelector('button[type="submit"]');
+
+            const icon = toggle.querySelector("i");
+
+            const label = toggle.querySelector("span");
+
+
+            function hidePassword() {
+
+                password.type = "password";
+
+                icon.className = "fa-regular fa-eye";
+
+                label.textContent = "Show password";
+
+                toggle.setAttribute("aria-label", "Show password");
+
+                toggle.setAttribute("aria-pressed", "false");
+
+            }
+
+
+            toggle.addEventListener("click", () => {
+
+                if (password.type === "password") {
+
+                    password.type = "text";
+
+                    icon.className = "fa-regular fa-eye-slash";
+
+                    label.textContent = "Hide password";
+
+                    toggle.setAttribute("aria-label", "Hide password");
+
+                    toggle.setAttribute("aria-pressed", "true");
+
+                } else {
+
+                    hidePassword();
+
+                }
+
+            });
+
+
+            form.addEventListener("reset", hidePassword);
+
+
+            const observer = new MutationObserver(() => {
+
+                toggle.disabled = submit.disabled;
+
+                if (submit.disabled) {
+
+                    hidePassword();
+
+                    submit.setAttribute("aria-busy", "true");
+
+                } else {
+
+                    submit.removeAttribute("aria-busy");
+
+                    submit.innerHTML =
+                        '<i class="fa-solid fa-right-to-bracket"></i> Access Dashboard';
+
+                }
+
+            });
+
+
+            observer.observe(submit, {
+
+                attributes: true,
+
+                attributeFilter: ["disabled"]
+
+            });
+
+        })();
+
+    </script>
 
 </body>
 
