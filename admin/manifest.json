@@ -1,0 +1,20 @@
+{
+    "id": "/studysupport/admin/",
+    "name": "StudySupport Admin",
+    "short_name": "SS Admin",
+    "description": "StudySupport Business Management Dashboard",
+    "start_url": "./index.html",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait-primary",
+    "background_color": "#080B12",
+    "theme_color": "#080B12",
+    "icons": [
+        {
+            "src": "../assets/images/logo.png",
+            "sizes": "any",
+            "type": "image/png",
+            "purpose": "any"
+        }
+    ]
+}

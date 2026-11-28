@@ -1244,3 +1244,122 @@ td {
     }
 
 }
+
+/* ========================================
+   MOBILE ADMIN APP OPTIMIZATION
+======================================== */
+
+@media (max-width: 768px) {
+
+    .login-layout {
+        gap: 25px;
+        padding: 25px 0;
+    }
+
+    .login-card {
+        order: -1;
+        width: 100%;
+        margin: auto;
+    }
+
+    .login-visual {
+        margin-top: 15px;
+    }
+
+    .admin-container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .admin-header {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .dashboard-heading h1 {
+        font-size: 25px;
+    }
+
+    .dashboard-heading p {
+        font-size: 13px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .stat-card {
+        min-width: 0;
+        padding: 15px;
+    }
+
+    .stat-card h2 {
+        font-size: 21px;
+        overflow-wrap: anywhere;
+    }
+
+    .dashboard-card {
+        padding: 14px;
+        min-width: 0;
+    }
+
+    .dashboard-card h2 {
+        font-size: 19px;
+    }
+
+    .order-card,
+    .submission-card {
+        padding: 14px;
+        min-width: 0;
+    }
+
+    .order-top h3 {
+        font-size: 15px;
+    }
+
+    .info-row {
+        font-size: 13px;
+        gap: 10px;
+    }
+
+    .info-row span,
+    .info-row strong {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
+    input {
+        font-size: 16px;
+    }
+
+    .payment-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .verify-btn,
+    .reject-btn,
+    .logout-btn {
+        min-height: 44px;
+    }
+
+    .table-wrapper {
+        max-width: 100%;
+        overflow-x: auto;
+    }
+}
+
+@media (display-mode: standalone) {
+
+    body {
+        overscroll-behavior-y: contain;
+    }
+
+    .admin-header {
+        padding-top: max(15px, env(safe-area-inset-top));
+    }
+
+    .admin-container {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}
