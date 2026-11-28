@@ -2311,3 +2311,76 @@ body.modal-open {
     }
 
 }
+
+/* QR PAYMENT GUIDE */
+
+.qr-payment-guide {
+    margin: 20px 0;
+    padding: 20px;
+    background: rgba(0, 71, 255, 0.05);
+    border: 1px solid #252B36;
+    border-radius: 14px;
+    text-align: left;
+}
+
+.qr-payment-guide h3 {
+    color: #C6FF00;
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.qr-payment-guide h3 i {
+    margin-right: 6px;
+}
+
+.qr-guide-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.qr-guide-step:last-child {
+    margin-bottom: 0;
+}
+
+.qr-guide-step span {
+    min-width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 71, 255, 0.15);
+    color: #F5F7FA;
+    border: 1px solid #0047FF;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.qr-guide-step p {
+    color: #9CA3AF;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+#upi-payment-link {
+    width: 100%;
+    cursor: pointer;
+}
+
+#upi-payment-link[aria-disabled="true"] {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .qr-payment-guide {
+        padding: 15px;
+    }
+
+    .qr-guide-step p {
+        font-size: 12px;
+    }
+}

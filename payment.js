@@ -374,7 +374,7 @@ function displaySummary(order) {
 
 
 // ========================================
-// DISPLAY SLICE QR AND UPI LINK
+// DISPLAY SLICE QR AND SAVE QR OPTION
 // ========================================
 
 function configurePaymentOptions(order) {
@@ -382,158 +382,104 @@ function configurePaymentOptions(order) {
     const advanceAmount = order.advanceAmount;
 
     paymentOptions.hidden = false;
-
     qrContainer.hidden = false;
 
     qrMessage.textContent =
-
-        "Scan QR and enter " +
-
+        "Save or scan this QR and enter " +
         formatPrice(advanceAmount) +
-
         " manually.";
+
+    payButton.removeAttribute("href");
+    payButton.setAttribute("aria-disabled", "true");
+
+    payButtonText.textContent = "Save QR Code";
+
+    // QR IMAGE LOADED SUCCESSFULLY
+
+    qrImage.onload = function () {
+
+        if (
+            paymentCard.hidden ||
+            paymentOptions.hidden ||
+            !connected ||
+            listenerFailed ||
+            submitting ||
+            paymentSubmitted ||
+            currentOrder?.status !== "approved"
+        ) return;
+
+        payButton.href = QR_IMAGE;
+
+        payButton.setAttribute(
+            "download",
+            "StudySupport-Payment-QR.jpeg"
+        );
+
+        payButton.removeAttribute("aria-disabled");
+
+    };
+
+    // HANDLE QR IMAGE ERROR
 
     qrImage.onerror = function () {
 
         if (
-
             paymentCard.hidden ||
             paymentOptions.hidden
-
         ) return;
 
         qrContainer.hidden = true;
 
+        payButton.removeAttribute("href");
+
+        payButton.setAttribute(
+            "aria-disabled",
+            "true"
+        );
+
         qrMessage.textContent =
-
             "QR image unavailable. Copy the UPI ID and pay " +
-
             formatPrice(advanceAmount) +
-
             " manually.";
 
     };
 
+    // LOAD ORIGINAL SLICE QR
+
     qrImage.src = QR_IMAGE;
 
+    // SAVE QR BUTTON
 
-    // GENERATE UPI PAYMENT LINK
+    payButton.onclick = function (event) {
 
-    const upiLink =
-
-        "upi://pay?" +
-
-        "pa=" + encodeURIComponent(UPI_ID) +
-
-        "&pn=" + encodeURIComponent(RECEIVER_NAME) +
-
-        "&am=" + advanceAmount.toFixed(2) +
-
-        "&cu=INR" +
-
-        "&tn=" + encodeURIComponent(orderID);
-
-
-    // DETECT MOBILE DEVICE
-
-    const isMobile =
-
-        /Android|iPhone|iPad|iPod/i.test(
-
-            navigator.userAgent
-
-        ) ||
-
-        (
-
-            navigator.platform === "MacIntel" &&
-
-            navigator.maxTouchPoints > 1
-
-        );
-
-
-    // MOBILE PAYMENT BUTTON
-
-    if (isMobile) {
-
-        payButton.href = upiLink;
-
-        payButtonText.textContent =
-
-            "Pay " +
-
-            formatPrice(advanceAmount) +
-
-            " via UPI";
-
-        payButton.onclick = function (event) {
-
-            if (
-
-                !connected ||
-
-                listenerFailed ||
-
-                submitting ||
-
-                paymentSubmitted ||
-
-                !currentOrder ||
-
-                currentOrder.status !== "approved"
-
-            ) {
-
-                event.preventDefault();
-
-                alert("Payment is currently unavailable.");
-
-            }
-
-        };
-
-    } else {
-
-        // DESKTOP PAYMENT BUTTON
-
-        payButton.href = "#payment-qr";
-
-        payButtonText.textContent = "Scan QR to Pay";
-
-        payButton.onclick = function (event) {
+        if (
+            !connected ||
+            listenerFailed ||
+            submitting ||
+            paymentSubmitted ||
+            !currentOrder ||
+            currentOrder.status !== "approved" ||
+            auth.currentUser?.uid !== currentOrder.customerUid ||
+            paymentCard.hidden ||
+            paymentOptions.hidden ||
+            !qrImage.complete ||
+            qrImage.naturalWidth === 0 ||
+            !payButton.hasAttribute("href")
+        ) {
 
             event.preventDefault();
 
-            if (qrContainer.hidden) {
+            alert(
+                "QR code is currently unavailable. Please wait or use the UPI ID."
+            );
 
-                alert(
+            return;
 
-                    "Copy the UPI ID and pay " +
+        }
 
-                    formatPrice(advanceAmount)
+        payButtonText.textContent = "Save QR Again";
 
-                );
-
-                return;
-
-            }
-
-            qrContainer.scrollIntoView({
-
-                behavior: window.matchMedia(
-
-                    "(prefers-reduced-motion: reduce)"
-
-                ).matches ? "auto" : "smooth",
-
-                block: "center"
-
-            });
-
-        };
-
-    }
+    };
 
 }
 
