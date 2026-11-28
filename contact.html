@@ -1,0 +1,570 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080B12">
+
+    <title>Contact Us | StudySupport</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="contact.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body class="contact-page">
+
+    <!-- NAVBAR -->
+
+    <header class="header">
+
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                StudySupport.
+            </a>
+
+            <button class="menu-toggle"
+                    id="menu-toggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+            <ul class="nav-links" id="nav-links">
+
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="pricing.html">Pricing</a></li>
+                <li><a href="samples.html">Samples</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+
+                <li>
+                    <a href="order.html" class="btn btn-primary">
+                        Get Started
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- CONTACT HERO -->
+
+        <section class="contact-hero">
+
+            <div class="container">
+
+                <span class="contact-tag">
+                    WE ARE HERE TO HELP
+                </span>
+
+                <h1>
+                    Let's Get In <span>Touch.</span>
+                </h1>
+
+                <p>
+                    Have questions about our services, pricing
+                    or an existing order? We're here to help.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT CARDS -->
+
+        <section class="contact-section">
+
+            <div class="container contact-cards">
+
+                <article class="contact-info-card">
+
+                    <div class="contact-icon whatsapp-icon">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+
+                    <h2>WhatsApp Support</h2>
+
+                    <p>
+                        Connect directly with us for service
+                        enquiries and quotations.
+                    </p>
+
+                    <strong>+91 84019 85669</strong>
+
+                    <a href="https://wa.me/918401985669"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="contact-btn whatsapp-btn">
+
+                        <i class="fa-brands fa-whatsapp"></i>
+                        Chat on WhatsApp
+
+                    </a>
+
+                </article>
+
+
+                <article class="contact-info-card">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+
+                    <h2>Order Support</h2>
+
+                    <p>
+                        Need an update about your existing
+                        order or payment?
+                    </p>
+
+                    <strong>Keep your Order ID ready.</strong>
+
+                    <button type="button"
+                            id="order-support-btn"
+                            class="contact-btn blue-btn">
+
+                        <i class="fa-solid fa-headset"></i>
+                        Get Order Support
+
+                    </button>
+
+                </article>
+
+
+                <article class="contact-info-card">
+
+                    <div class="contact-icon">
+                        <i class="fa-solid fa-file-invoice"></i>
+                    </div>
+
+                    <h2>Custom Quotation</h2>
+
+                    <p>
+                        Get a quotation based on your
+                        requirements and deadline.
+                    </p>
+
+                    <strong>Flexible Pricing</strong>
+
+                    <a href="order.html"
+                       class="contact-btn outline-btn">
+
+                        Request Quotation
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT FORM -->
+
+        <section class="contact-section"
+                 id="contact-form-section">
+
+            <div class="container contact-form-layout">
+
+                <div class="contact-form-intro">
+
+                    <span class="contact-tag">
+                        CONTACT OUR TEAM
+                    </span>
+
+                    <h2>
+                        How Can We <span>Help You?</span>
+                    </h2>
+
+                    <p>
+                        Fill in the form and continue on WhatsApp.
+                        Your message will be prepared automatically.
+                    </p>
+
+                    <div class="contact-feature">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Direct communication
+                    </div>
+
+                    <div class="contact-feature">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Personalised quotations
+                    </div>
+
+                    <div class="contact-feature">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Order and payment assistance
+                    </div>
+
+                    <div class="contact-feature">
+                        <i class="fa-solid fa-circle-check"></i>
+                        Transparent pricing
+                    </div>
+
+                </div>
+
+
+                <div class="contact-form-card">
+
+                    <h2>Send Us a Message</h2>
+
+                    <p class="contact-muted">
+                        Fields marked with * are required.
+                    </p>
+
+                    <form id="contact-form">
+
+                        <div class="contact-form-row">
+
+                            <div class="contact-field">
+
+                                <label for="contact-name">
+                                    Full Name *
+                                </label>
+
+                                <input type="text"
+                                       id="contact-name"
+                                       placeholder="Enter your name"
+                                       autocomplete="name"
+                                       maxlength="80"
+                                       required>
+
+                            </div>
+
+
+                            <div class="contact-field">
+
+                                <label for="contact-phone">
+                                    Mobile Number *
+                                </label>
+
+                                <div class="contact-phone-field">
+
+                                    <span>+91</span>
+
+                                    <input type="tel"
+                                           id="contact-phone"
+                                           placeholder="Mobile number"
+                                           inputmode="numeric"
+                                           autocomplete="tel-national"
+                                           pattern="[6-9][0-9]{9}"
+                                           maxlength="10"
+                                           required>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="contact-field">
+
+                            <label for="enquiry-type">
+                                Enquiry Type *
+                            </label>
+
+                            <select id="enquiry-type" required>
+
+                                <option value="">
+                                    Select enquiry type
+                                </option>
+
+                                <option value="General Enquiry">
+                                    General Enquiry
+                                </option>
+
+                                <option value="Service Enquiry">
+                                    Service Enquiry
+                                </option>
+
+                                <option value="Pricing and Quotation">
+                                    Pricing and Quotation
+                                </option>
+
+                                <option value="Order Status">
+                                    Order Status
+                                </option>
+
+                                <option value="Payment Support">
+                                    Payment Support
+                                </option>
+
+                                <option value="Feedback">
+                                    Feedback
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="contact-field">
+
+                            <label for="contact-order-id">
+                                Order ID (Optional)
+                            </label>
+
+                            <input type="text"
+                                   id="contact-order-id"
+                                   placeholder="Enter your Order ID"
+                                   maxlength="80">
+
+                        </div>
+
+
+                        <div class="contact-field">
+
+                            <label for="contact-message">
+                                Your Message *
+                            </label>
+
+                            <textarea id="contact-message"
+                                      rows="5"
+                                      maxlength="1000"
+                                      placeholder="How can we help you?"
+                                      required></textarea>
+
+                            <span class="message-counter"
+                                  id="message-counter">
+                                0 / 1000
+                            </span>
+
+                        </div>
+
+
+                        <button type="submit"
+                                class="contact-btn whatsapp-btn contact-submit">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+                            Send Message on WhatsApp
+
+                        </button>
+
+                        <p id="contact-feedback"
+                           role="status"
+                           hidden></p>
+
+                        <p class="contact-privacy">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            Your details will be included in your
+                            WhatsApp message. Never share your
+                            OTP, password or UPI PIN.
+
+                        </p>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FAQ SECTION -->
+
+        <section class="contact-section">
+
+            <div class="container">
+
+                <div class="contact-section-heading">
+
+                    <span class="contact-tag">
+                        NEED ANSWERS?
+                    </span>
+
+                    <h2>
+                        Frequently Asked <span>Questions.</span>
+                    </h2>
+
+                    <p>
+                        Everything you need to know before placing an order.
+                    </p>
+
+                </div>
+
+
+                <div class="contact-faq-list">
+
+                    <details class="contact-faq">
+
+                        <summary>
+                            How do I place an order?
+                            <i class="fa-solid fa-plus"></i>
+                        </summary>
+
+                        <p>
+                            Visit our order page, select your services,
+                            enter your requirements and place your order.
+                            Continue on WhatsApp to discuss your quotation.
+                        </p>
+
+                    </details>
+
+
+                    <details class="contact-faq">
+
+                        <summary>
+                            How is the final price calculated?
+                            <i class="fa-solid fa-plus"></i>
+                        </summary>
+
+                        <p>
+                            Pricing depends on service, quantity,
+                            complexity and deadline. Website prices
+                            are estimates. Your final quotation will
+                            be confirmed before payment.
+                        </p>
+
+                    </details>
+
+
+                    <details class="contact-faq">
+
+                        <summary>
+                            How do I make a payment?
+                            <i class="fa-solid fa-plus"></i>
+                        </summary>
+
+                        <p>
+                            After discussing your quotation, select
+                            Request Payment on your order page.
+                            Once approved, the QR code and UPI
+                            options will appear automatically.
+                        </p>
+
+                    </details>
+
+
+                    <details class="contact-faq">
+
+                        <summary>
+                            How can I check my order status?
+                            <i class="fa-solid fa-plus"></i>
+                        </summary>
+
+                        <p>
+                            Contact us through WhatsApp with your
+                            Order ID. You can also reopen your payment
+                            page in the original browser to check
+                            payment status.
+                        </p>
+
+                    </details>
+
+
+                    <details class="contact-faq">
+
+                        <summary>
+                            What if my payment verification fails?
+                            <i class="fa-solid fa-plus"></i>
+                        </summary>
+
+                        <p>
+                            Check the rejection reason and resubmit
+                            your correct UTR. If you have already paid,
+                            do not pay again. Contact us for assistance.
+                        </p>
+
+                    </details>
+
+
+                    <details class="contact-faq">
+
+                        <summary>
+                            What services does StudySupport provide?
+                            <i class="fa-solid fa-plus"></i>
+                        </summary>
+
+                        <p>
+                            We provide handwritten transcription,
+                            document typing, presentation design,
+                            report formatting, PDF editing and
+                            proofreading support using your own material.
+                        </p>
+
+                    </details>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CTA SECTION -->
+
+        <section class="contact-section">
+
+            <div class="container">
+
+                <div class="contact-cta">
+
+                    <h2>
+                        Ready to <span>Get Started?</span>
+                    </h2>
+
+                    <p>
+                        Explore our services and request your quotation today.
+                    </p>
+
+                    <a href="order.html" class="contact-btn blue-btn">
+
+                        Place an Order
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SIMPLE FOOTER -->
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; 2026 StudySupport. All Rights Reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+    <script src="contact.js"></script>
+
+</body>
+</html>
