@@ -1648,3 +1648,325 @@ body.modal-open {
     }
 
 }
+
+
+/* ========================================
+   UPI PAYMENT OPTIONS
+======================================== */
+
+.upi-payment-options {
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+.upi-payment-options h4 {
+    color: var(--white);
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.upi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.upi-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.upi-option input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.upi-app-card {
+    background: #080B12;
+    border: 1px solid #252B36;
+    border-radius: 12px;
+    padding: 18px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 120px;
+    transition: all 0.3s ease;
+}
+
+.upi-app-card img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+.upi-app-card span {
+    color: #F5F7FA;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.upi-app-card:hover {
+    border-color: #0047FF;
+    transform: translateY(-3px);
+}
+
+/* SELECTED UPI APP */
+
+.upi-option input:checked + .upi-app-card {
+    border: 1px solid #C6FF00;
+    background: rgba(198, 255, 0, 0.05);
+    box-shadow: 0 0 15px rgba(198, 255, 0, 0.08);
+}
+
+.upi-option input:focus-visible + .upi-app-card {
+    outline: 2px solid #C6FF00;
+    outline-offset: 3px;
+}
+
+.upi-option input:checked + .upi-app-card::after {
+    content: "✓";
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #C6FF00;
+    color: #080B12;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* PAY VIA UPI BUTTON */
+
+#pay-upi {
+    width: 100%;
+    background: #0047FF;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+#pay-upi:hover {
+    background: #0039CC;
+    box-shadow: 0 0 20px rgba(0, 71, 255, 0.3);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    .upi-grid {
+        gap: 10px;
+    }
+
+    .upi-app-card {
+        min-height: 105px;
+        padding: 12px 8px;
+    }
+
+    .upi-app-card img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .upi-app-card span {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ========================================
+   CUSTOMER PAYMENT PAGE
+======================================== */
+
+.payment-container {
+    width: 92%;
+    max-width: 600px;
+    margin: auto;
+}
+
+.payment-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.payment-heading h1 {
+    font-size: clamp(28px, 5vw, 40px);
+    margin: 12px 0;
+}
+
+.payment-heading p {
+    color: var(--muted);
+}
+
+.payment-card {
+    background: #141923;
+    border: 1px solid #252B36;
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.payment-card h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.payment-card h2 i {
+    color: #C6FF00;
+    margin-right: 8px;
+}
+
+.payment-qr-section {
+    text-align: center;
+    background: #080B12;
+    border: 1px solid #252B36;
+    border-radius: 16px;
+    margin: 25px 0;
+    padding: 25px 15px;
+}
+
+.payment-qr-section > span {
+    color: #9CA3AF;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+#payable-amount {
+    color: #C6FF00;
+    font-size: 42px;
+    margin: 10px 0 20px;
+}
+
+#payment-qr {
+    background: #FFFFFF;
+    width: fit-content;
+    max-width: 100%;
+    padding: 18px;
+    margin: 0 auto 20px;
+    border-radius: 12px;
+}
+
+#payment-qr img,
+#payment-qr canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+#qr-message {
+    color: #9CA3AF;
+    font-size: 13px;
+}
+
+.receiver-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.receiver-details span {
+    color: #9CA3AF;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.receiver-details strong {
+    color: #F5F7FA;
+    font-size: 18px;
+}
+
+#copy-upi {
+    font-size: 12px;
+    padding: 8px 15px;
+}
+
+.payment-apps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.payment-apps img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.payment-action {
+    width: 100%;
+    justify-content: center;
+}
+
+.payment-confirmation {
+    border-top: 1px solid #252B36;
+    padding-top: 25px;
+    margin-top: 30px;
+}
+
+.payment-confirmation p {
+    color: #9CA3AF;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.payment-confirmation .whatsapp-btn {
+    width: 100%;
+}
+
+.verification-note {
+    text-align: center;
+    color: #FBBF24 !important;
+    margin-top: 18px;
+    font-size: 12px !important;
+}
+
+#payment-error {
+    padding: 20px;
+    border: 1px solid #EF4444;
+    background: rgba(239, 68, 68, 0.08);
+    color: #FCA5A5;
+    border-radius: 12px;
+    text-align: center;
+}
+
+@media (max-width: 480px) {
+
+    .payment-card {
+        padding: 20px;
+    }
+
+    .payment-apps {
+        gap: 15px;
+    }
+
+    .payment-apps img {
+        width: 40px;
+        height: 40px;
+    }
+
+    #payable-amount {
+        font-size: 36px;
+    }
+
+}

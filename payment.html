@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#080B12">
+
+    <title>UPI Payment | StudySupport</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <nav class="navbar container">
+
+            <a href="index.html" class="logo">
+                StudySupport.
+            </a>
+
+            <a href="index.html" class="btn btn-secondary">
+                Home
+            </a>
+
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section class="section">
+
+            <div class="payment-container">
+
+                <div class="payment-heading">
+
+                    <span class="hero-tag">
+                        UPI CHECKOUT
+                    </span>
+
+                    <h1>
+                        Complete Your
+                        <span class="highlight">Payment.</span>
+                    </h1>
+
+                    <p>
+                        Pay your confirmed advance amount.
+                    </p>
+
+                </div>
+
+                <p id="payment-error" role="alert" hidden></p>
+
+                <div class="payment-card" id="payment-card" hidden>
+
+                    <h2>
+                        <i class="fa-solid fa-receipt"></i>
+                        Payment Summary
+                    </h2>
+
+                    <div class="checkout-row">
+                        <span>Order ID</span>
+                        <strong id="payment-order-id">--</strong>
+                    </div>
+
+                    <div class="checkout-row">
+                        <span>Final Order Amount</span>
+                        <strong id="final-amount">₹0</strong>
+                    </div>
+
+                    <div class="checkout-row">
+                        <span>Advance Amount</span>
+                        <strong id="advance-amount">₹0</strong>
+                    </div>
+
+                    <div class="checkout-row">
+                        <span>Remaining Balance After Advance</span>
+                        <strong id="remaining-amount">₹0</strong>
+                    </div>
+
+                    <div class="payment-qr-section">
+
+                        <span>AMOUNT TO PAY</span>
+
+                        <h1 id="payable-amount">₹0</h1>
+
+                        <div id="payment-qr"></div>
+
+                        <p id="qr-message">
+                            Scan using any UPI application
+                        </p>
+
+                        <div class="receiver-details">
+
+                            <span>Paying To</span>
+
+                            <strong id="receiver-name"></strong>
+
+                            <span id="receiver-upi"></span>
+
+                            <button type="button"
+                                    id="copy-upi"
+                                    class="btn btn-secondary">
+
+                                <i class="fa-solid fa-copy"></i>
+                                Copy UPI ID
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div class="payment-apps">
+
+                        <img src="assets/icons/upi/GPAY.jpg"
+                             alt="Google Pay">
+
+                        <img src="assets/icons/upi/phone pe.jpg"
+                             alt="PhonePe">
+
+                        <img src="assets/icons/upi/paytm.jpg"
+                             alt="Paytm">
+
+                        <img src="assets/icons/upi/bhim.jpg"
+                             alt="BHIM UPI">
+
+                    </div>
+
+                    <a id="upi-payment-link"
+                       class="btn btn-primary payment-action">
+
+                        <i class="fa-solid fa-wallet"></i>
+
+                        <span id="pay-button-text">
+                            Pay via UPI
+                        </span>
+
+                    </a>
+
+                    <p class="payment-note">
+                        Use the QR code on desktop or open a
+                        compatible UPI app on mobile.
+                    </p>
+
+                    <div class="payment-confirmation">
+
+                        <h2>
+                            <i class="fa-solid fa-circle-check"></i>
+                            Already Paid?
+                        </h2>
+
+                        <p>
+                            Submit your transaction reference
+                            for payment verification.
+                        </p>
+
+                        <form id="payment-confirmation-form">
+
+                            <div class="form-group">
+
+                                <label for="transaction-id">
+                                    UPI Transaction ID / UTR *
+                                </label>
+
+                                <input type="text"
+                                       id="transaction-id"
+                                       placeholder="Enter transaction reference"
+                                       minlength="6"
+                                       maxlength="50"
+                                       required>
+
+                            </div>
+
+                            <button type="submit"
+                                    class="btn whatsapp-btn">
+
+                                <i class="fa-brands fa-whatsapp"></i>
+
+                                Submit Payment Details
+
+                            </button>
+
+                        </form>
+
+                        <p class="verification-note">
+
+                            <i class="fa-solid fa-clock"></i>
+
+                            Payment is subject to manual verification.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer-bottom">
+
+                <p>
+                    &copy; 2026 StudySupport.
+                    All Rights Reserved.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- QR CODE LIBRARY -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- PAYMENT JAVASCRIPT -->
+
+    <script src="payment.js"></script>
+
+</body>
+
+</html>

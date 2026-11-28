@@ -64,8 +64,6 @@
 
     <!-- ORDER SECTION -->
 
-   
-<main>
 <main>
 
     <section class="section">
@@ -358,17 +356,96 @@
 
                         </div>
 
-                        <div class="upi-methods">
+                       
+<div class="upi-payment-options">
 
-                            <span>Google Pay</span>
-                            <span>PhonePe</span>
-                            <span>Paytm</span>
-                            <span>BHIM</span>
+    <h4>Select Preferred UPI App</h4>
 
-                        </div>
+    <div class="upi-grid">
 
-                    </div>
+        <!-- GOOGLE PAY -->
 
+        <label class="upi-option">
+
+            <input type="radio"
+                   name="upi-app"
+                   value="Google Pay"
+                   checked>
+
+            <div class="upi-app-card">
+
+                <img src="assets/icons/upi/GPAY.jpg"
+                     alt="Google Pay">
+
+                <span>Google Pay</span>
+
+            </div>
+
+        </label>
+
+
+        <!-- PHONEPE -->
+
+        <label class="upi-option">
+
+            <input type="radio"
+                   name="upi-app"
+                   value="PhonePe">
+
+            <div class="upi-app-card">
+
+                <img src="assets/icons/upi/phone pe.jpg"
+                     alt="PhonePe">
+
+                <span>PhonePe</span>
+
+            </div>
+
+        </label>
+
+
+        <!-- PAYTM -->
+
+        <label class="upi-option">
+
+            <input type="radio"
+                   name="upi-app"
+                   value="Paytm">
+
+            <div class="upi-app-card">
+
+                <img src="assets/icons/upi/paytm.jpg"
+                     alt="Paytm">
+
+                <span>Paytm</span>
+
+            </div>
+
+        </label>
+
+
+        <!-- BHIM UPI -->
+
+        <label class="upi-option">
+
+            <input type="radio"
+                   name="upi-app"
+                   value="BHIM">
+
+            <div class="upi-app-card">
+
+                <img src="assets/icons/upi/bhim.jpg"
+                     alt="BHIM UPI">
+
+                <span>BHIM UPI</span>
+
+            </div>
+
+        </label>
+
+    </div>
+
+</div>
 
                     <!-- WHATSAPP BUTTON -->
 
@@ -387,15 +464,14 @@
 
                     <!-- UPI BUTTON -->
 
-                    <button type="button"
-                            class="btn upi-btn"
-                            id="pay-upi"
-                            disabled>
+                   <button type="button"
+                     class="btn upi-btn"
+                     id="pay-upi">
 
-                        <i class="fa-solid fa-lock"></i>
-                        Pay via UPI
+                <i class="fa-solid fa-wallet"></i>
+                     Request Payment
 
-                    </button>
+                </button>
 
                     <p class="payment-note">
                         Payment link will be provided after
@@ -508,6 +584,8 @@
     </footer>
 
     <script src="script.js"></script>
+
+    <script type="module" src="firebase-config.js"></script>
 
 </body>
 
