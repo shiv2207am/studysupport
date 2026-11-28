@@ -3,7 +3,9 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
@@ -15,6 +17,51 @@
 
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+        [hidden] {
+            display: none !important;
+        }
+
+        #order-saved-status {
+
+            color: #25D366;
+            background: rgba(37, 211, 102, 0.08);
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            padding: 14px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 14px;
+            line-height: 1.6;
+
+        }
+
+        #new-order {
+
+            width: 100%;
+            margin-top: 10px;
+
+        }
+
+        #order-form button:disabled {
+
+            opacity: 0.5;
+            cursor: not-allowed;
+
+        }
+
+        #order-form input:disabled,
+        #order-form select:disabled,
+        #order-form textarea:disabled {
+
+            opacity: 0.8;
+            cursor: not-allowed;
+
+        }
+
+    </style>
+
 </head>
 
 <body>
@@ -41,20 +88,33 @@
 
             <ul class="nav-links" id="nav-links">
 
-                <li><a href="index.html">Home</a></li>
-
-                <li><a href="services.html">Services</a></li>
-
-                <li><a href="pricing.html">Pricing</a></li>
-
-                <li><a href="samples.html">Samples</a></li>
-
                 <li>
-                    <a href="order.html" class="active"
-                       aria-current="page">Order</a>
+                    <a href="index.html">Home</a>
                 </li>
 
-                <li><a href="contact.html">Contact</a></li>
+                <li>
+                    <a href="services.html">Services</a>
+                </li>
+
+                <li>
+                    <a href="pricing.html">Pricing</a>
+                </li>
+
+                <li>
+                    <a href="samples.html">Samples</a>
+                </li>
+
+                <li>
+                    <a href="order.html"
+                       class="active"
+                       aria-current="page">
+                        Order
+                    </a>
+                </li>
+
+                <li>
+                    <a href="contact.html">Contact</a>
+                </li>
 
             </ul>
 
@@ -62,460 +122,542 @@
 
     </header>
 
+
     <!-- ORDER SECTION -->
 
-<main>
+    <main>
 
-    <section class="section">
+        <section class="section">
 
-        <div class="container">
+            <div class="container">
 
-            <div class="order-heading">
+                <div class="order-heading">
 
-                <span class="hero-tag">
-                    SMART CHECKOUT
-                </span>
+                    <span class="hero-tag">
+                        SMART CHECKOUT
+                    </span>
 
-                <h1 class="section-title">
-                    Place Your
-                    <span class="highlight">Order.</span>
-                </h1>
+                    <h1 class="section-title">
 
-                <p class="section-description">
-                    Select your services, review pricing
-                    and confirm your order.
-                </p>
+                        Place Your
 
-            </div>
+                        <span class="highlight">
+                            Order.
+                        </span>
 
-            <form id="order-form" class="checkout-grid">
+                    </h1>
 
-                <!-- CARD 1: CUSTOMER INFORMATION -->
+                    <p class="section-description">
 
-                <div class="checkout-card">
+                        Select your services, review pricing
+                        and confirm your order.
 
-                    <h2>
-                        <i class="fa-solid fa-user"></i>
-                        Customer Information
-                    </h2>
-
-                    <div class="form-group">
-
-                        <label for="customer-name">
-                            Full Name *
-                        </label>
-
-                        <input type="text"
-                               id="customer-name"
-                               placeholder="Enter your full name"
-                               maxlength="80"
-                               required>
-
-                    </div>
-
-                    <div class="form-group">
-
-                        <label for="customer-phone">
-                            WhatsApp Number *
-                        </label>
-
-                        <input type="tel"
-                               id="customer-phone"
-                               placeholder="Enter 10-digit number"
-                               pattern="[6-9][0-9]{9}"
-                               maxlength="10"
-                               inputmode="numeric"
-                               required>
-
-                    </div>
-
-                    <div class="form-group">
-
-                        <label for="order-service">
-                            Select Service
-                        </label>
-
-                        <select id="order-service">
-
-                            <option value="">
-                                Choose a service
-                            </option>
-
-                            <option value="handwritten">
-                                Handwritten Notes - ₹15/page
-                            </option>
-
-                            <option value="typing">
-                                Document Typing - ₹10/page
-                            </option>
-
-                            <option value="ppt">
-                                PPT Design - ₹25/slide
-                            </option>
-
-                            <option value="report">
-                                Report Formatting - ₹200/report
-                            </option>
-
-                            <option value="pdf">
-                                PDF Editing - ₹25/request
-                            </option>
-
-                            <option value="proofreading">
-                                Proofreading - ₹10/page
-                            </option>
-
-                        </select>
-
-                    </div>
-
-                    <div class="form-group">
-
-                        <label for="order-quantity"
-                               id="quantity-label">
-                            Quantity
-                        </label>
-
-                        <input type="number"
-                               id="order-quantity"
-                               min="1"
-                               max="10000"
-                               step="1"
-                               value="1">
-
-                    </div>
-
-                    <div class="service-estimate">
-
-                        <span>Estimated Service Amount</span>
-
-                        <h3 id="service-amount">₹0</h3>
-
-                    </div>
-
-                    <button type="button"
-                            id="add-to-cart"
-                            class="btn btn-primary">
-
-                        <i class="fa-solid fa-plus"></i>
-                        Add to Order
-
-                    </button>
-
-                    <p id="cart-feedback"
-                       role="status"></p>
-
-                    <div class="form-group">
-
-                        <label for="order-deadline">
-                            Delivery Deadline *
-                        </label>
-
-                        <input type="date"
-                               id="order-deadline"
-                               required>
-
-                    </div>
-
-                    <div class="form-group">
-
-                        <label for="order-requirements">
-                            Additional Requirements
-                        </label>
-
-                        <textarea id="order-requirements"
-                                  rows="5"
-                                  maxlength="1000"
-                                  placeholder="Enter subject, formatting and other requirements"></textarea>
-
-                    </div>
+                    </p>
 
                 </div>
 
 
-                <!-- CARD 2: ORDER SUMMARY -->
-
-                <aside class="checkout-card checkout-summary">
-
-                    <h2>
-                        <i class="fa-solid fa-receipt"></i>
-                        Order Summary
-                    </h2>
-
-                    <div class="checkout-row">
-
-                        <span>Order ID</span>
-
-                        <strong id="order-id">
-                            Pending
-                        </strong>
-
-                    </div>
-
-                    <!-- CART TABLE -->
-
-                    <div class="cart-table-wrapper">
-
-                        <table class="cart-table">
-
-                            <thead>
-
-                                <tr>
-                                    <th>Service</th>
-                                    <th>Rate</th>
-                                    <th>Qty</th>
-                                    <th>Amount</th>
-                                    <th>Action</th>
-                                </tr>
-
-                            </thead>
-
-                            <tbody id="cart-items">
-
-                                <tr>
-
-                                    <td colspan="5"
-                                        class="empty-cart">
-                                        No services added yet.
-                                    </td>
-
-                                </tr>
-
-                            </tbody>
-
-                        </table>
-
-                    </div>
-
-                    <div class="checkout-row">
-
-                        <span>Total Services</span>
-
-                        <strong id="cart-count">0</strong>
-
-                    </div>
-
-                    <div class="checkout-row">
-
-                        <span>Subtotal</span>
-
-                        <strong id="cart-subtotal">₹0</strong>
-
-                    </div>
-
-                    <div class="checkout-row">
-
-                        <span>Additional Charges</span>
-
-                        <strong>To be confirmed</strong>
-
-                    </div>
-
-                    <div class="checkout-total">
-
-                        <span>Estimated Order Total</span>
-
-                        <h2 id="cart-total"
-                            aria-live="polite">₹0</h2>
-
-                    </div>
+                <form id="order-form"
+                      class="checkout-grid">
 
 
-                    <!-- PAYMENT INFORMATION -->
+                    <!-- CUSTOMER INFORMATION -->
 
-                    <div class="payment-section">
+                    <div class="checkout-card">
 
-                        <h3>
-                            <i class="fa-solid fa-wallet"></i>
-                            Payment Details
-                        </h3>
+                        <h2>
 
-                        <div class="checkout-row">
+                            <i class="fa-solid fa-user"></i>
 
-                            <span>Payment Method</span>
+                            Customer Information
 
-                            <strong>UPI</strong>
+                        </h2>
+
+
+                        <!-- FULL NAME -->
+
+                        <div class="form-group">
+
+                            <label for="customer-name">
+                                Full Name *
+                            </label>
+
+                            <input type="text"
+                                   id="customer-name"
+                                   placeholder="Enter your full name"
+                                   maxlength="80"
+                                   autocomplete="name"
+                                   required>
 
                         </div>
 
-                        <div class="checkout-row">
 
-                            <span>Advance Amount</span>
+                        <!-- WHATSAPP NUMBER -->
 
-                            <strong>To be confirmed</strong>
+                        <div class="form-group">
+
+                            <label for="customer-phone">
+                                WhatsApp Number *
+                            </label>
+
+                            <input type="tel"
+                                   id="customer-phone"
+                                   placeholder="Enter 10-digit number"
+                                   pattern="[6-9][0-9]{9}"
+                                   maxlength="10"
+                                   inputmode="numeric"
+                                   autocomplete="tel-national"
+                                   required>
 
                         </div>
 
+
+                        <!-- SERVICE SELECTION -->
+
+                        <div class="form-group">
+
+                            <label for="order-service">
+                                Select Service
+                            </label>
+
+                            <select id="order-service">
+
+                                <option value="">
+                                    Choose a service
+                                </option>
+
+                                <option value="handwritten">
+                                    Handwritten Notes - ₹15/page
+                                </option>
+
+                                <option value="typing">
+                                    Document Typing - ₹10/page
+                                </option>
+
+                                <option value="ppt">
+                                    PPT Design - ₹25/slide
+                                </option>
+
+                                <option value="report">
+                                    Report Formatting - ₹200/report
+                                </option>
+
+                                <option value="pdf">
+                                    PDF Editing - ₹25/request
+                                </option>
+
+                                <option value="proofreading">
+                                    Proofreading - ₹10/page
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- QUANTITY -->
+
+                        <div class="form-group">
+
+                            <label for="order-quantity"
+                                   id="quantity-label">
+
+                                Quantity
+
+                            </label>
+
+                            <input type="number"
+                                   id="order-quantity"
+                                   min="1"
+                                   max="10000"
+                                   step="1"
+                                   value="1">
+
+                        </div>
+
+
+                        <!-- SERVICE ESTIMATE -->
+
+                        <div class="service-estimate">
+
+                            <span>
+                                Estimated Service Amount
+                            </span>
+
+                            <h3 id="service-amount">
+                                ₹0
+                            </h3>
+
+                        </div>
+
+
+                        <!-- ADD SERVICE BUTTON -->
+
+                        <button type="button"
+                                id="add-to-cart"
+                                class="btn btn-primary">
+
+                            <i class="fa-solid fa-plus"></i>
+
+                            Add to Order
+
+                        </button>
+
+                        <p id="cart-feedback"
+                           role="status"></p>
+
+
+                        <!-- DELIVERY DEADLINE -->
+
+                        <div class="form-group">
+
+                            <label for="order-deadline">
+                                Delivery Deadline *
+                            </label>
+
+                            <input type="date"
+                                   id="order-deadline"
+                                   required>
+
+                        </div>
+
+
+                        <!-- ADDITIONAL REQUIREMENTS -->
+
+                        <div class="form-group">
+
+                            <label for="order-requirements">
+                                Additional Requirements
+                            </label>
+
+                            <textarea
+                                id="order-requirements"
+                                rows="5"
+                                maxlength="1000"
+                                placeholder="Enter subject, formatting and other requirements"
+                            ></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ORDER SUMMARY -->
+
+                    <aside class="checkout-card checkout-summary">
+
+                        <h2>
+
+                            <i class="fa-solid fa-receipt"></i>
+
+                            Order Summary
+
+                        </h2>
+
+
+                        <!-- ORDER ID -->
+
                         <div class="checkout-row">
 
-                            <span>Payment Status</span>
+                            <span>Order ID</span>
 
-                            <strong class="payment-pending">
+                            <strong id="order-id">
                                 Pending
                             </strong>
 
                         </div>
 
-                       
-<div class="upi-payment-options">
 
-    <h4>Select Preferred UPI App</h4>
+                        <!-- CART TABLE -->
 
-    <div class="upi-grid">
+                        <div class="cart-table-wrapper">
 
-        <!-- GOOGLE PAY -->
+                            <table class="cart-table">
 
-        <label class="upi-option">
+                                <thead>
 
-            <input type="radio"
-                   name="upi-app"
-                   value="Google Pay"
-                   checked>
+                                    <tr>
 
-            <div class="upi-app-card">
+                                        <th>Service</th>
+                                        <th>Rate</th>
+                                        <th>Qty</th>
+                                        <th>Amount</th>
+                                        <th>Action</th>
 
-                <img src="assets/icons/upi/GPAY.jpg"
-                     alt="Google Pay">
+                                    </tr>
 
-                <span>Google Pay</span>
+                                </thead>
+
+                                <tbody id="cart-items">
+
+                                    <tr>
+
+                                        <td colspan="5"
+                                            class="empty-cart">
+
+                                            No services added yet.
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+
+                        <!-- TOTAL SERVICES -->
+
+                        <div class="checkout-row">
+
+                            <span>Total Services</span>
+
+                            <strong id="cart-count">
+                                0
+                            </strong>
+
+                        </div>
+
+
+                        <!-- SUBTOTAL -->
+
+                        <div class="checkout-row">
+
+                            <span>Subtotal</span>
+
+                            <strong id="cart-subtotal">
+                                ₹0
+                            </strong>
+
+                        </div>
+
+
+                        <!-- ADDITIONAL CHARGES -->
+
+                        <div class="checkout-row">
+
+                            <span>Additional Charges</span>
+
+                            <strong>
+                                To be confirmed
+                            </strong>
+
+                        </div>
+
+
+                        <!-- TOTAL AMOUNT -->
+
+                        <div class="checkout-total">
+
+                            <span>
+                                Estimated Order Total
+                            </span>
+
+                            <h2 id="cart-total"
+                                aria-live="polite">
+
+                                ₹0
+
+                            </h2>
+
+                        </div>
+
+
+                        <!-- PAYMENT INFORMATION -->
+
+                        <div class="payment-section">
+
+                            <h3>
+
+                                <i class="fa-solid fa-wallet"></i>
+
+                                Payment Details
+
+                            </h3>
+
+                            <div class="checkout-row">
+
+                                <span>Payment Method</span>
+
+                                <strong>UPI</strong>
+
+                            </div>
+
+                            <div class="checkout-row">
+
+                                <span>Advance Amount</span>
+
+                                <strong>
+                                    To be confirmed
+                                </strong>
+
+                            </div>
+
+                            <div class="checkout-row">
+
+                                <span>Payment Status</span>
+
+                                <strong class="payment-pending">
+
+                                    Pending
+
+                                </strong>
+
+                            </div>
+
+
+                            <!-- ORDER SAVED STATUS -->
+
+                            <div id="order-saved-status"
+                                 role="status"
+                                 hidden>
+
+                                <i class="fa-solid fa-circle-check"></i>
+
+                                <strong>
+                                    Order Saved Successfully!
+                                </strong>
+
+                                <p>
+
+                                    Your order details are saved.
+                                    Return to this page after discussing
+                                    your quotation on WhatsApp.
+
+                                </p>
+
+                            </div>
+
+
+                            <!-- PAYMENT OPTIONS -->
+
+                            <div class="upi-payment-options">
+
+
+                                <!-- WHATSAPP BUTTON -->
+
+                                <button type="submit"
+                                        class="btn whatsapp-btn"
+                                        id="place-order">
+
+                                    <i class="fa-brands fa-whatsapp"></i>
+
+                                    <span id="place-order-text">
+
+                                        Place Order on WhatsApp
+
+                                    </span>
+
+                                </button>
+
+
+                                <!-- REQUEST PAYMENT BUTTON -->
+
+                                <button type="button"
+                                        class="btn upi-btn"
+                                        id="pay-upi"
+                                        disabled>
+
+                                    <i class="fa-solid fa-wallet"></i>
+
+                                    Request Payment
+
+                                </button>
+
+
+                                <!-- START NEW ORDER -->
+
+                                <button type="button"
+                                        class="btn btn-secondary"
+                                        id="new-order"
+                                        hidden>
+
+                                    <i class="fa-solid fa-plus"></i>
+
+                                    Start New Order
+
+                                </button>
+
+                            </div>
+
+
+                            <!-- PAYMENT NOTE -->
+
+                            <p class="payment-note">
+
+                                After discussing your final quotation
+                                on WhatsApp, return to this page and
+                                click Request Payment.
+
+                                Your payment QR code will appear
+                                automatically after approval.
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- PRICING NOTICE -->
+
+                        <div class="checkout-notice">
+
+                            <i class="fa-solid fa-circle-info"></i>
+
+                            <p>
+
+                                Prices are estimated. Final charges
+                                depend on complexity, materials
+                                and delivery requirements.
+
+                            </p>
+
+                        </div>
+
+
+                        <!-- ORDER BENEFITS -->
+
+                        <div class="order-benefits">
+
+                            <h3>Why StudySupport?</h3>
+
+                            <ul class="service-features">
+
+                                <li>
+                                    Affordable pricing
+                                </li>
+
+                                <li>
+                                    Professional formatting
+                                </li>
+
+                                <li>
+                                    Multiple services in one order
+                                </li>
+
+                                <li>
+                                    Flexible advance payment
+                                </li>
+
+                                <li>
+                                    Direct WhatsApp communication
+                                </li>
+
+                            </ul>
+
+                        </div>
+
+                    </aside>
+
+                </form>
 
             </div>
 
-        </label>
+        </section>
 
+    </main>
 
-        <!-- PHONEPE -->
-
-        <label class="upi-option">
-
-            <input type="radio"
-                   name="upi-app"
-                   value="PhonePe">
-
-            <div class="upi-app-card">
-
-                <img src="assets/icons/upi/phone pe.jpg"
-                     alt="PhonePe">
-
-                <span>PhonePe</span>
-
-            </div>
-
-        </label>
-
-
-        <!-- PAYTM -->
-
-        <label class="upi-option">
-
-            <input type="radio"
-                   name="upi-app"
-                   value="Paytm">
-
-            <div class="upi-app-card">
-
-                <img src="assets/icons/upi/paytm.jpg"
-                     alt="Paytm">
-
-                <span>Paytm</span>
-
-            </div>
-
-        </label>
-
-
-        <!-- BHIM UPI -->
-
-        <label class="upi-option">
-
-            <input type="radio"
-                   name="upi-app"
-                   value="BHIM">
-
-            <div class="upi-app-card">
-
-                <img src="assets/icons/upi/bhim.jpg"
-                     alt="BHIM UPI">
-
-                <span>BHIM UPI</span>
-
-            </div>
-
-        </label>
-
-    </div>
-
-</div>
-
-                    <!-- WHATSAPP BUTTON -->
-
-                    <button type="submit"
-                            class="btn whatsapp-btn"
-                            id="place-order">
-
-                        <i class="fa-brands fa-whatsapp"></i>
-
-                        <span id="place-order-text">
-                            Place Order on WhatsApp
-                        </span>
-
-                    </button>
-
-
-                    <!-- UPI BUTTON -->
-
-                   <button type="button"
-                     class="btn upi-btn"
-                     id="pay-upi">
-
-                <i class="fa-solid fa-wallet"></i>
-                     Request Payment
-
-                </button>
-
-                    <p class="payment-note">
-                        Payment link will be provided after
-                        final quotation and advance amount
-                        are confirmed on WhatsApp.
-                    </p>
-
-                    <div class="checkout-notice">
-
-                        <i class="fa-solid fa-circle-info"></i>
-
-                        <p>
-                            Prices are estimated. Final charges
-                            depend on complexity, materials
-                            and delivery requirements.
-                        </p>
-
-                    </div>
-
-                    <div class="order-benefits">
-
-                        <h3>Why StudySupport?</h3>
-
-                        <ul class="service-features">
-
-                            <li>Affordable pricing</li>
-                            <li>Professional formatting</li>
-                            <li>Multiple services in one order</li>
-                            <li>Flexible advance payment</li>
-                            <li>Direct WhatsApp communication</li>
-
-                        </ul>
-
-                    </div>
-
-                </aside>
-
-            </form>
-
-        </div>
-
-    </section>
-
-</main>
 
     <!-- FOOTER -->
 
@@ -527,11 +669,15 @@
 
                 <div>
 
-                    <h3 class="logo">StudySupport.</h3>
+                    <h3 class="logo">
+                        StudySupport.
+                    </h3>
 
                     <p>
+
                         Professional documentation and
                         learning support for students.
+
                     </p>
 
                 </div>
@@ -542,13 +688,21 @@
 
                     <ul>
 
-                        <li><a href="index.html">Home</a></li>
+                        <li>
+                            <a href="index.html">Home</a>
+                        </li>
 
-                        <li><a href="services.html">Services</a></li>
+                        <li>
+                            <a href="services.html">Services</a>
+                        </li>
 
-                        <li><a href="pricing.html">Pricing</a></li>
+                        <li>
+                            <a href="pricing.html">Pricing</a>
+                        </li>
 
-                        <li><a href="samples.html">Samples</a></li>
+                        <li>
+                            <a href="samples.html">Samples</a>
+                        </li>
 
                     </ul>
 
@@ -560,9 +714,21 @@
 
                     <ul>
 
-                        <li><a href="contact.html">Contact Us</a></li>
+                        <li>
 
-                        <li><a href="order.html">Place an Order</a></li>
+                            <a href="contact.html">
+                                Contact Us
+                            </a>
+
+                        </li>
+
+                        <li>
+
+                            <a href="order.html">
+                                Place an Order
+                            </a>
+
+                        </li>
 
                     </ul>
 
@@ -573,8 +739,10 @@
             <div class="footer-bottom">
 
                 <p>
+
                     &copy; 2026 StudySupport.
                     All Rights Reserved.
+
                 </p>
 
             </div>
@@ -583,9 +751,13 @@
 
     </footer>
 
+
+    <!-- JAVASCRIPT -->
+
     <script src="script.js"></script>
 
-    <script type="module" src="firebase-config.js"></script>
+    <script type="module"
+            src="firebase-config.js"></script>
 
 </body>
 

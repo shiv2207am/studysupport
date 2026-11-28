@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | StudySupport</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+    <!-- ADMIN LOGIN -->
+
+    <section id="login-section" class="login-section">
+
+        <div class="login-card">
+
+            <h1 class="logo">StudySupport.</h1>
+
+            <div class="login-icon">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+
+            <h2>Admin Login</h2>
+
+            <p>Sign in to manage your business.</p>
+
+            <form id="login-form">
+
+                <label>Email Address</label>
+
+                <input type="email"
+                       id="admin-email"
+                       placeholder="Enter admin email"
+                       required>
+
+                <label>Password</label>
+
+                <input type="password"
+                       id="admin-password"
+                       placeholder="Enter password"
+                       required>
+
+                <button type="submit"
+                        class="primary-btn">
+
+                    <i class="fa-solid fa-lock"></i>
+                    Login to Dashboard
+
+                </button>
+
+                <p id="login-error" role="alert"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- ADMIN DASHBOARD -->
+
+    <div id="dashboard" hidden>
+
+        <header class="admin-header">
+
+            <div>
+
+                <h1 class="logo">StudySupport.</h1>
+
+                <p>Business Management Dashboard</p>
+
+            </div>
+
+            <button id="logout-btn" class="logout-btn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+
+            </button>
+
+        </header>
+
+
+        <main class="admin-container">
+
+            <div class="dashboard-heading">
+
+                <h1>Dashboard Overview</h1>
+
+                <p>Manage customer orders and payment approvals.</p>
+
+            </div>
+
+
+            <!-- STATISTICS -->
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    <p>Total Orders</p>
+
+                    <h2 id="total-orders">0</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-clock"></i>
+
+                    <p>Pending Approval</p>
+
+                    <h2 id="pending-orders">0</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                    <p>Verified Payments</p>
+
+                    <h2 id="received-amount">₹0</h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <i class="fa-solid fa-indian-rupee-sign"></i>
+
+                    <p>Outstanding Balance</p>
+
+                    <h2 id="outstanding-amount">₹0</h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- ORDERS -->
+
+            <section class="dashboard-card">
+
+                <div class="section-heading">
+
+                    <h2>
+                        <i class="fa-solid fa-list"></i>
+                        Customer Orders
+                    </h2>
+
+                    <span class="live-indicator">
+                        ● Live Updates
+                    </span>
+
+                </div>
+
+                <div id="orders-container">
+
+                    <p>Loading customer orders...</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- PAYMENT SUBMISSIONS -->
+
+            <section class="dashboard-card">
+
+                <h2>
+                    <i class="fa-solid fa-receipt"></i>
+                    Payment Submissions
+                </h2>
+
+            <p class="verification-instruction">
+                <i class="fa-solid fa-shield-halved"></i>
+                 Verify the transaction in your Slice account
+                 before approving any payment.
+            </p>
+
+                <div id="payment-submissions">
+
+                    <p>No payment submissions yet.</p>
+
+                </div>
+
+            </section>
+
+
+            <!-- PAYMENT RECORDS -->
+
+            <section class="dashboard-card">
+
+                <h2>
+                    <i class="fa-solid fa-wallet"></i>
+                    Verified Payment Records
+                </h2>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Transaction ID</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="payment-records">
+
+                            <tr>
+                                <td colspan="4">
+                                    No verified payments yet.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script type="module" src="admin.js"></script>
+
+</body>
+
+</html>

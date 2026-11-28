@@ -18,9 +18,169 @@
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
+    <style>
+
+        [hidden] {
+            display: none !important;
+        }
+
+        /* PAYMENT REJECTION */
+
+        #payment-rejection {
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            border-radius: 12px;
+            padding: 18px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        #payment-rejection h3 {
+            color: #EF4444;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        #rejection-reason {
+            color: #F5F7FA;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .retry-warning {
+            color: #FBBF24;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        #show-payment-options {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        /* VERIFIED PAYMENT */
+
+        .verified-content {
+            text-align: center;
+        }
+
+        .verified-icon {
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            background: rgba(37, 211, 102, 0.1);
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            color: #25D366;
+            font-size: 45px;
+        }
+
+        .verified-title {
+            color: #25D366;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .verified-description {
+            color: #9CA3AF;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .verified-amount {
+            background: rgba(198, 255, 0, 0.05);
+            border: 1px solid rgba(198, 255, 0, 0.2);
+            padding: 25px 15px;
+            border-radius: 14px;
+            margin: 25px 0;
+        }
+
+        .verified-amount span {
+            color: #9CA3AF;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .verified-amount h1 {
+            color: #C6FF00;
+            font-size: 42px;
+            margin-top: 10px;
+        }
+
+        .verified-summary {
+            text-align: left;
+        }
+
+        .verified-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: rgba(37, 211, 102, 0.1);
+            color: #25D366;
+            border: 1px solid rgba(37, 211, 102, 0.3);
+            padding: 10px 18px;
+            border-radius: 30px;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        .verified-actions {
+            display: grid;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .verified-actions .btn {
+            width: 100%;
+        }
+
+        #payment-confirmation-form button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        #payment-connection {
+            color: #FBBF24;
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        #payment-verified strong,
+        #payment-waiting strong {
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 480px) {
+
+            .verified-title {
+                font-size: 24px;
+            }
+
+            .verified-amount h1 {
+                font-size: 34px;
+            }
+
+            .verified-icon {
+                width: 75px;
+                height: 75px;
+                font-size: 36px;
+            }
+
+        }
+
+    </style>
+
 </head>
 
 <body>
+
+    <!-- NAVBAR -->
 
     <header class="header">
 
@@ -38,6 +198,9 @@
 
     </header>
 
+
+    <!-- PAYMENT SECTION -->
+
     <main>
 
         <section class="section">
@@ -51,157 +214,327 @@
                     </span>
 
                     <h1>
+
                         Complete Your
-                        <span class="highlight">Payment.</span>
+
+                        <span class="highlight">
+                            Payment.
+                        </span>
+
                     </h1>
 
-                    <p>
-                        Pay your confirmed advance amount.
-                    </p>
+                    <p>Pay your confirmed advance amount.</p>
 
                 </div>
 
-                <p id="payment-error" role="alert" hidden></p>
 
-                <div class="payment-card" id="payment-waiting" hidden>
+                <!-- ERROR MESSAGE -->
 
-    <div class="waiting-content">
+                <p id="payment-error"
+                   role="alert"
+                   hidden></p>
 
-        <div class="waiting-spinner"></div>
+                <p id="payment-connection"
+                   role="status">
 
-        <h2>Waiting for Payment Approval</h2>
+                    Connecting to payment system...
 
-        <p>Order ID: <strong id="waiting-order-id"></strong></p>
+                </p>
 
-        <p id="waiting-message">
-            Please wait while we confirm your advance amount.
-        </p>
 
-        <div class="waiting-status">
-            <i class="fa-solid fa-clock"></i>
-            Awaiting Admin Approval
-        </div>
+                <!-- WAITING SCREEN -->
 
-        <div class="waiting-qr-icon">
-    <i class="fa-solid fa-qrcode"></i>
-</div>
+                <div class="payment-card"
+                     id="payment-waiting"
+                     hidden>
 
-<p class="payment-note">
-    Your payment QR code will appear automatically
-    once your payment request is approved.
-</p>
+                    <div class="waiting-content">
 
-<p class="auto-refresh-note">
-    <i class="fa-solid fa-arrows-rotate"></i>
-    You do not need to refresh this page.
-</p>
+                        <div class="waiting-spinner"></div>
 
-    </div>
+                        <h2>
+                            Waiting for Payment Approval
+                        </h2>
 
-</div>
+                        <p>
 
-                <div class="payment-card" id="payment-card" hidden>
+                            Order ID:
+
+                            <strong id="waiting-order-id">
+                            </strong>
+
+                        </p>
+
+                        <p id="waiting-message">
+
+                            Please wait while we confirm
+                            your advance amount.
+
+                        </p>
+
+                        <div class="waiting-status">
+
+                            <i class="fa-solid fa-clock"></i>
+
+                            Awaiting Admin Approval
+
+                        </div>
+
+                        <div class="waiting-qr-icon">
+
+                            <i class="fa-solid fa-qrcode"></i>
+
+                        </div>
+
+                        <p class="payment-note">
+
+                            Your payment QR code will appear
+                            automatically once approved.
+
+                        </p>
+
+                        <p class="auto-refresh-note">
+
+                            <i class="fa-solid fa-arrows-rotate"></i>
+
+                            You do not need to refresh this page.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- APPROVED PAYMENT CARD -->
+
+                <div class="payment-card"
+                     id="payment-card"
+                     hidden>
 
                     <h2>
+
                         <i class="fa-solid fa-receipt"></i>
+
                         Payment Summary
+
                     </h2>
 
                     <div class="checkout-row">
+
                         <span>Order ID</span>
-                        <strong id="payment-order-id">--</strong>
+
+                        <strong id="payment-order-id">
+                            --
+                        </strong>
+
                     </div>
 
                     <div class="checkout-row">
+
                         <span>Final Order Amount</span>
-                        <strong id="final-amount">₹0</strong>
+
+                        <strong id="final-amount">
+                            ₹0
+                        </strong>
+
                     </div>
 
                     <div class="checkout-row">
+
                         <span>Advance Amount</span>
-                        <strong id="advance-amount">₹0</strong>
+
+                        <strong id="advance-amount">
+                            ₹0
+                        </strong>
+
                     </div>
 
                     <div class="checkout-row">
-                        <span>Remaining Balance After Advance</span>
-                        <strong id="remaining-amount">₹0</strong>
+
+                        <span>Balance After Advance</span>
+
+                        <strong id="remaining-amount">
+                            ₹0
+                        </strong>
+
                     </div>
 
-                    <div class="payment-qr-section">
 
-                        <span>AMOUNT TO PAY</span>
+                    <!-- PAYMENT REJECTION MESSAGE -->
 
-                        <h1 id="payable-amount">₹0</h1>
+                    <div id="payment-rejection"
+                         role="alert"
+                         hidden>
 
-                        <div id="payment-qr"></div>
+                        <h3>
 
-                        <p id="qr-message">
-                            Scan using any UPI application
+                            <i class="fa-solid fa-circle-exclamation"></i>
+
+                            Payment Verification Failed
+
+                        </h3>
+
+                        <p>Rejection Reason:</p>
+
+                        <p id="rejection-reason"></p>
+
+                        <p class="retry-warning">
+
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+
+                            If you have already paid, do not pay again.
+                            Check your transaction reference and
+                            submit the correct UTR below.
+
                         </p>
 
-                        <div class="receiver-details">
+                        <button type="button"
+                                id="show-payment-options"
+                                class="btn btn-secondary">
 
-                            <span>Paying To</span>
+                            I Have Not Paid — Show Payment Options
 
-                            <strong id="receiver-name"></strong>
+                        </button>
 
-                            <span id="receiver-upi"></span>
+                    </div>
+
+
+                    <!-- PAYMENT OPTIONS -->
+
+                    <div id="payment-options">
+
+                        <!-- ORIGINAL SLICE QR -->
+
+                        <div class="payment-qr-section">
+
+                            <span>AMOUNT TO PAY</span>
+
+                            <h1 id="payable-amount">
+                                ₹0
+                            </h1>
+
+                            <div id="payment-qr">
+
+                                <img
+                                    id="slice-qr-image"
+                                    alt="Slice UPI payment QR code">
+
+                            </div>
+
+                            <p id="qr-message">
+
+                                Scan QR and enter the approved amount.
+
+                            </p>
+
+
+                            <!-- COPY UPI -->
+
+                            <div class="upi-details">
+
+                                <span>UPI ID</span>
+
+                                <strong id="receiver-upi">
+
+                                    8401985669@slc
+
+                                </strong>
+
+                            </div>
 
                             <button type="button"
                                     id="copy-upi"
                                     class="btn btn-secondary">
 
                                 <i class="fa-solid fa-copy"></i>
+
                                 Copy UPI ID
 
                             </button>
 
+
+                            <!-- SUPPORTED UPI APPS -->
+
+                            <p class="supported-apps-label">
+
+                                Supported UPI Apps
+
+                            </p>
+
+                            <div class="payment-apps">
+
+                                <img
+                                    src="assets/icons/upi/GPAY.jpg"
+                                    alt="Google Pay"
+                                    title="Google Pay">
+
+                                <img
+                                    src="assets/icons/upi/phone pe.jpg"
+                                    alt="PhonePe"
+                                    title="PhonePe">
+
+                                <img
+                                    src="assets/icons/upi/paytm.jpg"
+                                    alt="Paytm"
+                                    title="Paytm">
+
+                                <img
+                                    src="assets/icons/upi/bhim.jpg"
+                                    alt="BHIM UPI"
+                                    title="BHIM UPI">
+
+                            </div>
+
                         </div>
 
+
+                        <!-- UPI PAYMENT BUTTON -->
+
+                        <a id="upi-payment-link"
+                           class="btn btn-primary payment-action">
+
+                            <i class="fa-solid fa-wallet"></i>
+
+                            <span id="pay-button-text">
+
+                                Pay via UPI
+
+                            </span>
+
+                        </a>
+
+                        <p class="payment-note">
+
+                            Verify the receiver and amount in your
+                            UPI app before confirming payment.
+
+                        </p>
+
                     </div>
 
-                    <div class="payment-apps">
 
-                        <img src="assets/icons/upi/GPAY.jpg"
-                             alt="Google Pay">
-
-                        <img src="assets/icons/upi/phone pe.jpg"
-                             alt="PhonePe">
-
-                        <img src="assets/icons/upi/paytm.jpg"
-                             alt="Paytm">
-
-                        <img src="assets/icons/upi/bhim.jpg"
-                             alt="BHIM UPI">
-
-                    </div>
-
-                    <a id="upi-payment-link"
-                       class="btn btn-primary payment-action">
-
-                        <i class="fa-solid fa-wallet"></i>
-
-                        <span id="pay-button-text">
-                            Pay via UPI
-                        </span>
-
-                    </a>
-
-                    <p class="payment-note">
-                        Use the QR code on desktop or open a
-                        compatible UPI app on mobile.
-                    </p>
+                    <!-- PAYMENT CONFIRMATION -->
 
                     <div class="payment-confirmation">
 
                         <h2>
+
                             <i class="fa-solid fa-circle-check"></i>
-                            Already Paid?
+
+                            <span id="confirmation-title">
+
+                                Already Paid?
+
+                            </span>
+
                         </h2>
 
-                        <p>
+                        <p id="confirmation-description">
+
                             Submit your transaction reference
                             for payment verification.
+
                         </p>
 
                         <form id="payment-confirmation-form">
@@ -209,24 +542,34 @@
                             <div class="form-group">
 
                                 <label for="transaction-id">
+
                                     UPI Transaction ID / UTR *
+
                                 </label>
 
-                                <input type="text"
-                                       id="transaction-id"
-                                       placeholder="Enter transaction reference"
-                                       minlength="6"
-                                       maxlength="50"
-                                       required>
+                                <input
+                                    type="text"
+                                    id="transaction-id"
+                                    placeholder="Enter transaction reference"
+                                    minlength="6"
+                                    maxlength="50"
+                                    autocomplete="off"
+                                    spellcheck="false"
+                                    required>
 
                             </div>
 
                             <button type="submit"
+                                    id="submit-payment"
                                     class="btn whatsapp-btn">
 
-                                <i class="fa-brands fa-whatsapp"></i>
+                                <i class="fa-solid fa-paper-plane"></i>
 
-                                Submit Payment Details
+                                <span id="submit-payment-text">
+
+                                    Submit Payment Details
+
+                                </span>
 
                             </button>
 
@@ -244,11 +587,152 @@
 
                 </div>
 
+
+                <!-- VERIFIED PAYMENT SCREEN -->
+
+                <div class="payment-card"
+                     id="payment-verified"
+                     hidden>
+
+                    <div class="verified-content">
+
+                        <div class="verified-icon">
+
+                            <i class="fa-solid fa-check"></i>
+
+                        </div>
+
+                        <h2 class="verified-title">
+
+                            Payment Verified!
+
+                        </h2>
+
+                        <p class="verified-description">
+
+                            Your advance payment has been
+                            successfully verified.
+
+                        </p>
+
+                        <div class="verified-amount">
+
+                            <span>ADVANCE RECEIVED</span>
+
+                            <h1 id="verified-paid-amount">
+
+                                ₹0
+
+                            </h1>
+
+                        </div>
+
+                        <div class="verified-summary">
+
+                            <div class="checkout-row">
+
+                                <span>Order ID</span>
+
+                                <strong id="verified-order-id">
+                                    --
+                                </strong>
+
+                            </div>
+
+                            <div class="checkout-row">
+
+                                <span>Final Order Amount</span>
+
+                                <strong id="verified-final-amount">
+                                    ₹0
+                                </strong>
+
+                            </div>
+
+                            <div class="checkout-row">
+
+                                <span>Advance Received</span>
+
+                                <strong id="verified-advance">
+                                    ₹0
+                                </strong>
+
+                            </div>
+
+                            <div class="checkout-row">
+
+                                <span>Remaining Balance</span>
+
+                                <strong id="verified-balance">
+                                    ₹0
+                                </strong>
+
+                            </div>
+
+                            <div class="checkout-row">
+
+                                <span>Verified On</span>
+
+                                <strong id="verified-date">
+                                    --
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <div class="verified-badge">
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                            Advance Payment Verified
+
+                        </div>
+
+                        <p class="verified-description">
+
+                            Thank you for your payment.
+                            Contact StudySupport for further
+                            updates regarding your order.
+
+                        </p>
+
+                        <div class="verified-actions">
+
+                            <a id="payment-support"
+                               class="btn whatsapp-btn"
+                               target="_blank"
+                               rel="noopener noreferrer">
+
+                                <i class="fa-brands fa-whatsapp"></i>
+
+                                Contact on WhatsApp
+
+                            </a>
+
+                            <a href="index.html"
+                               class="btn btn-secondary">
+
+                                <i class="fa-solid fa-house"></i>
+
+                                Back to Home
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
             </div>
 
         </section>
 
     </main>
+
+
+    <!-- FOOTER -->
 
     <footer class="footer">
 
@@ -257,8 +741,10 @@
             <div class="footer-bottom">
 
                 <p>
+
                     &copy; 2026 StudySupport.
                     All Rights Reserved.
+
                 </p>
 
             </div>
@@ -267,11 +753,8 @@
 
     </footer>
 
-    <!-- QR CODE LIBRARY -->
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
-    <!-- PAYMENT JAVASCRIPT -->
+    <!-- FIREBASE PAYMENT SCRIPT -->
 
     <script type="module" src="payment.js"></script>
 

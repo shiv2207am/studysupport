@@ -1,7 +1,9 @@
 
 // ========================================
-// 1. MOBILE NAVIGATION
+// STUDYSUPPORT WEBSITE
 // ========================================
+
+// 1. MOBILE NAVIGATION
 
 const menuToggle = document.getElementById("menu-toggle");
 const navLinks = document.getElementById("nav-links");
@@ -11,7 +13,6 @@ function closeMenu() {
 
     navLinks.classList.remove("active");
     menuToggle.setAttribute("aria-expanded", "false");
-
     menuToggle.innerHTML =
         '<i class="fa-solid fa-bars"></i>';
 }
@@ -20,9 +21,12 @@ if (menuToggle && navLinks) {
 
     menuToggle.addEventListener("click", () => {
 
-        const isOpen = navLinks.classList.toggle("active");
+        const isOpen =
+            navLinks.classList.toggle("active");
 
-        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.setAttribute(
+            "aria-expanded", isOpen
+        );
 
         menuToggle.innerHTML = isOpen
             ? '<i class="fa-solid fa-xmark"></i>'
@@ -41,6 +45,7 @@ if (menuToggle && navLinks) {
     window.addEventListener("resize", () => {
         if (window.innerWidth > 768) closeMenu();
     });
+
 }
 
 
@@ -49,22 +54,24 @@ if (menuToggle && navLinks) {
 // ========================================
 
 const currentPage =
-    window.location.pathname.split("/").pop() || "index.html";
+    window.location.pathname.split("/").pop()
+    || "index.html";
 
-document.querySelectorAll(".nav-links a").forEach(link => {
+document.querySelectorAll(".nav-links a")
+    .forEach(link => {
 
-    const isActive =
-        link.getAttribute("href") === currentPage;
+        const isActive =
+            link.getAttribute("href") === currentPage;
 
-    link.classList.toggle("active", isActive);
+        link.classList.toggle("active", isActive);
 
-    if (isActive) {
-        link.setAttribute("aria-current", "page");
-    } else {
-        link.removeAttribute("aria-current");
-    }
+        if (isActive) {
+            link.setAttribute("aria-current", "page");
+        } else {
+            link.removeAttribute("aria-current");
+        }
 
-});
+    });
 
 
 // ========================================
@@ -84,6 +91,7 @@ if ("IntersectionObserver" in window && !reduceMotion) {
             if (entry.isIntersecting) {
 
                 entry.target.classList.add("fade-in");
+
                 observer.unobserve(entry.target);
 
             }
@@ -97,7 +105,9 @@ if ("IntersectionObserver" in window && !reduceMotion) {
     document.querySelectorAll(
         ".service-card, .step-card, .cta-box"
     ).forEach(element => {
+
         observer.observe(element);
+
     });
 
 }
@@ -107,14 +117,16 @@ if ("IntersectionObserver" in window && !reduceMotion) {
 // 4. AUTOMATIC COPYRIGHT YEAR
 // ========================================
 
-const footerText = document.querySelector(".footer-bottom p");
+const footerText =
+    document.querySelector(".footer-bottom p");
 
 if (footerText) {
 
-    footerText.textContent = footerText.textContent.replace(
-        /\b20\d{2}\b/,
-        new Date().getFullYear()
-    );
+    footerText.textContent =
+        footerText.textContent.replace(
+            /\b20\d{2}\b/,
+            new Date().getFullYear()
+        );
 
 }
 
@@ -123,19 +135,26 @@ if (footerText) {
 // 5. SAMPLE CATEGORY FILTER
 // ========================================
 
-const filterButtons = document.querySelectorAll(".filter-btn");
-const sampleCards = document.querySelectorAll(".sample-card");
+const filterButtons =
+    document.querySelectorAll(".filter-btn");
+
+const sampleCards =
+    document.querySelectorAll(".sample-card");
 
 filterButtons.forEach(button => {
 
     button.addEventListener("click", () => {
 
         filterButtons.forEach(btn => {
+
             btn.classList.remove("active");
+
             btn.setAttribute("aria-pressed", "false");
+
         });
 
         button.classList.add("active");
+
         button.setAttribute("aria-pressed", "true");
 
         const filter = button.dataset.filter;
@@ -143,8 +162,10 @@ filterButtons.forEach(button => {
         sampleCards.forEach(card => {
 
             card.hidden = !(
+
                 filter === "all" ||
                 card.dataset.category === filter
+
             );
 
         });
@@ -158,14 +179,27 @@ filterButtons.forEach(button => {
 // 6. SAMPLE IMAGE PREVIEW
 // ========================================
 
-const imageModal = document.getElementById("image-modal");
-const modalImage = document.getElementById("modal-image");
-const modalCaption = document.getElementById("modal-caption");
-const modalClose = document.getElementById("modal-close");
+const imageModal =
+    document.getElementById("image-modal");
 
-const sampleImages = document.querySelectorAll(".sample-image");
+const modalImage =
+    document.getElementById("modal-image");
 
-if (imageModal && modalImage && modalCaption && modalClose) {
+const modalCaption =
+    document.getElementById("modal-caption");
+
+const modalClose =
+    document.getElementById("modal-close");
+
+const sampleImages =
+    document.querySelectorAll(".sample-image");
+
+if (
+    imageModal &&
+    modalImage &&
+    modalCaption &&
+    modalClose
+) {
 
     sampleImages.forEach(button => {
 
@@ -177,6 +211,7 @@ if (imageModal && modalImage && modalCaption && modalClose) {
 
             modalImage.src = image.src;
             modalImage.alt = image.alt;
+
             modalCaption.textContent = image.alt;
 
             imageModal.showModal();
@@ -188,13 +223,17 @@ if (imageModal && modalImage && modalCaption && modalClose) {
     });
 
     modalClose.addEventListener("click", () => {
+
         imageModal.close();
+
     });
 
     imageModal.addEventListener("click", event => {
 
         if (event.target === imageModal) {
+
             imageModal.close();
+
         }
 
     });
@@ -214,7 +253,9 @@ if (imageModal && modalImage && modalCaption && modalClose) {
 
 (function () {
 
-    const orderForm = document.getElementById("order-form");
+    const $ = id => document.getElementById(id);
+
+    const orderForm = $("order-form");
 
     if (!orderForm) return;
 
@@ -269,49 +310,40 @@ if (imageModal && modalImage && modalCaption && modalClose) {
 
     // HTML ELEMENTS
 
-    const serviceInput =
-        document.getElementById("order-service");
+    const serviceInput = $("order-service");
+    const quantityInput = $("order-quantity");
+    const quantityLabel = $("quantity-label");
+    const serviceAmount = $("service-amount");
 
-    const quantityInput =
-        document.getElementById("order-quantity");
+    const addButton = $("add-to-cart");
 
-    const quantityLabel =
-        document.getElementById("quantity-label");
+    const cartItems = $("cart-items");
+    const cartCount = $("cart-count");
+    const cartSubtotal = $("cart-subtotal");
+    const cartTotal = $("cart-total");
 
-    const serviceAmount =
-        document.getElementById("service-amount");
+    const feedback = $("cart-feedback");
+    const orderId = $("order-id");
 
-    const addButton =
-        document.getElementById("add-to-cart");
+    const placeOrderText = $("place-order-text");
 
-    const cartItems =
-        document.getElementById("cart-items");
+    const deadlineInput = $("order-deadline");
 
-    const cartCount =
-        document.getElementById("cart-count");
+    const nameInput = $("customer-name");
+    const phoneInput = $("customer-phone");
+    const requirementsInput = $("order-requirements");
 
-    const cartSubtotal =
-        document.getElementById("cart-subtotal");
+    const placeButton = $("place-order");
+    const payButton = $("pay-upi");
+    const newButton = $("new-order");
 
-    const cartTotal =
-        document.getElementById("cart-total");
-
-    const feedback =
-        document.getElementById("cart-feedback");
-
-    const orderId =
-        document.getElementById("order-id");
-
-    const placeOrderText =
-        document.getElementById("place-order-text");
-
-    const deadlineInput =
-        document.getElementById("order-deadline");
+    const status = $("order-saved-status");
 
 
     // CHECK REQUIRED ELEMENTS
 
     const requiredElements = {
+
         serviceInput,
         quantityInput,
         quantityLabel,
@@ -324,14 +356,25 @@ if (imageModal && modalImage && modalCaption && modalClose) {
         feedback,
         orderId,
         placeOrderText,
-        deadlineInput
+        deadlineInput,
+        nameInput,
+        phoneInput,
+        requirementsInput,
+        placeButton,
+        payButton,
+        newButton,
+        status
+
     };
 
-    for (const [name, element] of Object.entries(requiredElements)) {
+    for (const [name, element] of
+        Object.entries(requiredElements)) {
 
         if (!element) {
 
-            console.error("Missing checkout element:", name);
+            console.error(
+                "Missing checkout element:", name
+            );
 
             return;
 
@@ -340,16 +383,25 @@ if (imageModal && modalImage && modalCaption && modalClose) {
     }
 
 
-    // EMPTY SHOPPING CART
+    // ========================================
+    // 8. CHECKOUT STATE
+    // ========================================
 
     let cart = [];
+
+    let saved = null;
+
+    let busy = false;
+
+    const storageKey = "studysupport_checkout_v2";
 
 
     // PRICE FORMAT
 
     function formatPrice(amount) {
 
-        return "₹" + amount.toLocaleString("en-IN");
+        return "₹" + Number(amount)
+            .toLocaleString("en-IN");
 
     }
 
@@ -359,14 +411,215 @@ if (imageModal && modalImage && modalCaption && modalClose) {
     function validQuantity(quantity) {
 
         return Number.isInteger(quantity) &&
-               quantity >= 1 &&
-               quantity <= 10000;
+            quantity >= 1 &&
+            quantity <= 10000;
 
     }
 
 
     // ========================================
-    // 8. AUTOMATIC SERVICE CALCULATION
+    // 9. SAVE ORDER LOCALLY
+    // ========================================
+
+    function persist() {
+
+        try {
+
+            const state = {
+
+                cart: cart,
+
+                saved: saved,
+
+                id: orderId.textContent.trim(),
+
+                name: nameInput.value,
+
+                phone: phoneInput.value,
+
+                deadline: deadlineInput.value,
+
+                requirements: requirementsInput.value,
+
+                service: serviceInput.value,
+
+                quantity: quantityInput.value
+
+            };
+
+            localStorage.setItem(
+                storageKey,
+                JSON.stringify(state)
+            );
+
+        } catch (error) {
+
+            console.warn(
+                "Checkout storage unavailable:",
+                error
+            );
+
+        }
+
+    }
+
+
+    // ========================================
+    // 10. RESTORE SAVED ORDER
+    // ========================================
+
+    function restoreCheckout() {
+
+        try {
+
+            const state = JSON.parse(
+
+                localStorage.getItem(storageKey)
+                || "null"
+
+            );
+
+            if (!state) return;
+
+            cart = (
+
+                Array.isArray(state.cart)
+                    ? state.cart
+                    : []
+
+            ).filter(item =>
+
+                item &&
+                Object.hasOwn(services, item.key) &&
+                validQuantity(item.quantity)
+
+            ).map(item => ({
+
+                key: item.key,
+
+                ...services[item.key],
+
+                quantity: item.quantity
+
+            }));
+
+            if (
+
+                /^SS-\d{8}-[A-F0-9]{12}$/
+                    .test(state.id || "")
+
+            ) {
+
+                orderId.textContent = state.id;
+
+            }
+
+            nameInput.value = state.name || "";
+
+            phoneInput.value = state.phone || "";
+
+            deadlineInput.value = state.deadline || "";
+
+            requirementsInput.value =
+                state.requirements || "";
+
+            if (Object.hasOwn(services, state.service)) {
+
+                serviceInput.value = state.service;
+
+            }
+
+            quantityInput.value =
+                state.quantity || "1";
+
+            if (
+
+                state.saved &&
+                state.saved.id === state.id &&
+                cart.length &&
+                /^SS-\d{8}-[A-F0-9]{12}$/
+                    .test(state.id)
+
+            ) {
+
+                saved = {
+                    id: state.id
+                };
+
+            }
+
+        } catch (error) {
+
+            console.warn(
+                "Checkout restore failed:",
+                error
+            );
+
+        }
+
+    }
+
+
+    // ========================================
+    // 11. UPDATE BUTTON STATES
+    // ========================================
+
+    function syncControls() {
+
+        const locked = busy || !!saved;
+
+        [
+
+            nameInput,
+            phoneInput,
+            requirementsInput,
+            deadlineInput,
+            serviceInput,
+            quantityInput,
+            addButton
+
+        ].forEach(element => {
+
+            element.disabled = locked;
+
+        });
+
+        cartItems.querySelectorAll(".remove-item")
+            .forEach(element => {
+
+                element.disabled = locked;
+
+            });
+
+        placeButton.disabled = busy;
+
+        payButton.disabled = busy || !saved;
+
+        newButton.hidden = !saved;
+
+        newButton.disabled = busy;
+
+        status.hidden = !saved;
+
+        if (saved) {
+
+            placeOrderText.textContent =
+                "Open WhatsApp Again";
+
+        }
+
+        if (busy) {
+
+            placeOrderText.textContent =
+                "Please Wait...";
+
+        }
+
+    }
+
+
+    // ========================================
+    // 12. AUTOMATIC SERVICE CALCULATION
     // ========================================
 
     function calculateServiceAmount() {
@@ -396,12 +649,10 @@ if (imageModal && modalImage && modalCaption && modalClose) {
 
         }
 
-        const amount = service.rate * quantity;
-
-        serviceAmount.textContent = formatPrice(amount);
+        serviceAmount.textContent =
+            formatPrice(service.rate * quantity);
 
     }
-
 
     serviceInput.addEventListener(
         "change",
@@ -415,7 +666,7 @@ if (imageModal && modalImage && modalCaption && modalClose) {
 
 
     // ========================================
-    // 9. GENERATE ORDER ID
+    // 13. GENERATE ORDER ID
     // ========================================
 
     function generateOrderId() {
@@ -431,8 +682,11 @@ if (imageModal && modalImage && modalCaption && modalClose) {
             .padStart(2, "0");
 
         const random = Array.from(
+
             crypto.getRandomValues(new Uint8Array(6)),
+
             byte => byte.toString(16).padStart(2, "0")
+
         ).join("").toUpperCase();
 
         return `SS-${year}${month}${day}-${random}`;
@@ -441,10 +695,12 @@ if (imageModal && modalImage && modalCaption && modalClose) {
 
 
     // ========================================
-    // 10. ADD SERVICE TO ORDER
+    // 14. ADD SERVICE TO CART
     // ========================================
 
-    addButton.addEventListener("click", function () {
+    addButton.addEventListener("click", () => {
+
+        if (busy || saved) return;
 
         const key = serviceInput.value;
 
@@ -471,7 +727,9 @@ if (imageModal && modalImage && modalCaption && modalClose) {
         }
 
         const existingItem = cart.find(
+
             item => item.key === key
+
         );
 
         if (existingItem) {
@@ -514,7 +772,7 @@ if (imageModal && modalImage && modalCaption && modalClose) {
 
 
     // ========================================
-    // 11. UPDATE ORDER SUMMARY
+    // 15. RENDER SHOPPING CART
     // ========================================
 
     function renderCart() {
@@ -526,11 +784,17 @@ if (imageModal && modalImage && modalCaption && modalClose) {
         if (cart.length === 0) {
 
             cartItems.innerHTML = `
+
                 <tr>
+
                     <td colspan="5" class="empty-cart">
+
                         No services added yet.
+
                     </td>
+
                 </tr>
+
             `;
 
             orderId.textContent = "Pending";
@@ -559,10 +823,12 @@ if (imageModal && modalImage && modalCaption && modalClose) {
 
                 <td>
 
-                    <button type="button"
-                            class="remove-item"
-                            data-index="${index}"
-                            aria-label="Remove ${item.name}">
+                    <button
+                        type="button"
+                        class="remove-item"
+                        data-index="${index}"
+                        aria-label="Remove ${item.name}"
+                    >
 
                         <i class="fa-solid fa-trash"></i>
 
@@ -583,28 +849,39 @@ if (imageModal && modalImage && modalCaption && modalClose) {
         cartTotal.textContent = formatPrice(total);
 
         placeOrderText.textContent = cart.length
+
             ? `Place Order — ${formatPrice(total)}`
+
             : "Place Order on WhatsApp";
 
         if (
+
             cart.length > 0 &&
             orderId.textContent.trim() === "Pending"
+
         ) {
 
             orderId.textContent = generateOrderId();
 
         }
 
+        syncControls();
+
+        persist();
+
     }
 
 
     // ========================================
-    // 12. REMOVE SERVICE FROM ORDER
+    // 16. REMOVE SERVICE
     // ========================================
 
-    cartItems.addEventListener("click", function (event) {
+    cartItems.addEventListener("click", event => {
 
-        const button = event.target.closest(".remove-item");
+        if (busy || saved) return;
+
+        const button =
+            event.target.closest(".remove-item");
 
         if (!button) return;
 
@@ -620,7 +897,7 @@ if (imageModal && modalImage && modalCaption && modalClose) {
 
 
     // ========================================
-    // 13. AUTO SELECT SERVICE FROM URL
+    // 17. AUTO SELECT SERVICE FROM URL
     // ========================================
 
     const params = new URLSearchParams(
@@ -635,12 +912,7 @@ if (imageModal && modalImage && modalCaption && modalClose) {
 
     }
 
-    if (
-        Object.prototype.hasOwnProperty.call(
-            services,
-            selectedService
-        )
-    ) {
+    if (Object.hasOwn(services, selectedService)) {
 
         serviceInput.value = selectedService;
 
@@ -648,7 +920,7 @@ if (imageModal && modalImage && modalCaption && modalClose) {
 
 
     // ========================================
-    // 14. DELIVERY DEADLINE
+    // 18. DELIVERY DEADLINE
     // ========================================
 
     const today = new Date();
@@ -665,80 +937,39 @@ if (imageModal && modalImage && modalCaption && modalClose) {
 
 
     // ========================================
-    // 15. WHATSAPP ORDER INTEGRATION
+    // 19. AUTO SAVE CUSTOMER DETAILS
     // ========================================
 
-    orderForm.addEventListener("submit", async function (event) {
-        event.preventDefault();
+    restoreCheckout();
 
-        if (!orderForm.reportValidity()) return;
+    orderForm.addEventListener("input", persist);
 
-        if (cart.length === 0) {
+    orderForm.addEventListener("change", persist);
 
-            alert("Please add at least one service.");
 
-            return;
+    // ========================================
+    // 20. GENERATE WHATSAPP MESSAGE
+    // ========================================
 
-        }
+    function messageURL() {
 
-        const customerName = document
-            .getElementById("customer-name").value.trim();
+        const total = cart.reduce(
 
-        const customerPhone = document
-            .getElementById("customer-phone").value.trim();
+            (sum, item) =>
+                sum + item.rate * item.quantity,
 
-        const deadline = deadlineInput.value;
+            0
 
-        const requirements = document
-            .getElementById("order-requirements").value.trim();
+        );
 
-        if (!customerName) {
-
-            alert("Please enter your full name.");
-
-            return;
-
-        }
-
-        if (!/^[6-9]\d{9}$/.test(customerPhone)) {
-
-            alert("Please enter a valid mobile number.");
-
-            return;
-
-        }
-
-        if (!deadline || deadline < deadlineInput.min) {
-
-            alert("Please select a valid delivery deadline.");
-
-            return;
-
-        }
-
-        if (!/^91[6-9]\d{9}$/.test(businessWhatsApp)) {
-
-            alert("Business WhatsApp number is not configured.");
-
-            return;
-
-        }
-
-        let total = 0;
-
-        const serviceDetails = cart.map((item, index) => {
-
-            const amount = item.rate * item.quantity;
-
-            total += amount;
+        const details = cart.map((item, index) => {
 
             return `${index + 1}. ${item.name}
 Quantity: ${item.quantity}
 Rate: ₹${item.rate}/${item.unit}
-Amount: ₹${amount}`;
+Amount: ₹${item.rate * item.quantity}`;
 
         }).join("\n\n");
-
 
         const message = `*STUDYSUPPORT - NEW ORDER REQUEST*
 
@@ -746,13 +977,13 @@ Amount: ₹${amount}`;
 
 *CUSTOMER INFORMATION*
 
-Name: ${customerName}
-WhatsApp: +91${customerPhone}
-Delivery Deadline: ${deadline}
+Name: ${nameInput.value.trim()}
+WhatsApp: +91${phoneInput.value.trim()}
+Delivery Deadline: ${deadlineInput.value}
 
 *ORDER DETAILS*
 
-${serviceDetails}
+${details}
 
 *PRICE SUMMARY*
 
@@ -768,186 +999,395 @@ Payment Status: Pending
 
 *ADDITIONAL REQUIREMENTS*
 
-${requirements || "Not specified"}
+${requirementsInput.value.trim() || "Not specified"}
 
 Please confirm the final quotation, advance amount and availability.
 
 Thank you!`;
 
-        const whatsappURL =
-            `https://wa.me/${businessWhatsApp}?text=${encodeURIComponent(message)}`;
-
- 
-// ========================================
-// SAVE ORDER IN FIREBASE
-// ========================================
-
-const placeOrderButton =
-    document.getElementById("place-order");
-
-placeOrderButton.disabled = true;
-
-placeOrderText.textContent = "Saving Order...";
-
-try {
-
-    const { database, auth } =
-        await import("./firebase-config.js");
-
-    const { signInAnonymously } =
-        await import(
-            "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"
-        );
-
-    const { ref, set, serverTimestamp } =
-        await import(
-            "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js"
-        );
-
-    // CUSTOMER AUTHENTICATION
-
-    await auth.authStateReady();
-
-    if (!auth.currentUser) {
-
-        await signInAnonymously(auth);
+        return `https://wa.me/${businessWhatsApp}?text=${encodeURIComponent(message)}`;
 
     }
 
-    if (!auth.currentUser.isAnonymous) {
 
-        throw new Error(
-            "Please use a separate customer browser session."
-        );
+    // ========================================
+    // 21. OPEN WHATSAPP WITHOUT LOSING ORDER
+    // ========================================
+
+    function openChat(url, tab) {
+
+        if (tab && !tab.closed) {
+
+            tab.location.replace(url);
+
+        } else {
+
+            window.location.assign(url);
+
+        }
 
     }
 
-    const currentOrderID =
-        orderId.textContent.trim();
 
-    // PREPARE ORDER DATA
+    // ========================================
+    // 22. PLACE ORDER AND SAVE TO FIREBASE
+    // ========================================
 
-    const orderData = {
+    orderForm.addEventListener("submit", async event => {
 
-        customerUid: auth.currentUser.uid,
+        event.preventDefault();
 
-        customerName: customerName,
+        if (busy) return;
 
-        customerPhone: customerPhone,
 
-        estimatedTotal: total,
+        // EXISTING SAVED ORDER
 
-        status: "pending",
+        if (saved) {
 
-        createdAt: serverTimestamp(),
+            persist();
 
-        deadline: deadline,
+            const chat = window.open(
+                messageURL(),
+                "_blank"
+            );
 
-        requirements: requirements,
+            if (chat) {
 
-        services: cart.map(item => ({
+                chat.opener = null;
 
-            key: item.key,
+            } else {
 
-            name: item.name,
+                window.location.assign(messageURL());
 
-            rate: item.rate,
+            }
 
-            unit: item.unit,
+            return;
 
-            quantity: item.quantity,
+        }
 
-            amount: item.rate * item.quantity
 
-        }))
+        // VALIDATE CUSTOMER DETAILS
 
-    };
+        if (
 
-    // SAVE ORDER
+            !orderForm.reportValidity() ||
+            !cart.length ||
+            !nameInput.value.trim() ||
+            !/^[6-9]\d{9}$/.test(phoneInput.value.trim()) ||
+            !deadlineInput.value ||
+            deadlineInput.value < deadlineInput.min
 
-    await set(
-        ref(database, "orders/" + currentOrderID),
-        orderData
-    );
+        ) {
 
-    console.log(
-    "Order saved successfully:",
-    currentOrderID
-);
+            alert(
 
-alert("Order saved successfully in Firebase!");
+                "Please complete your details and " +
+                "add at least one service."
 
-window.location.href = whatsappURL;
+            );
 
-    // REMEMBER CUSTOMER ORDER
+            return;
 
-    localStorage.setItem(
-        "studysupport_order_id",
-        currentOrderID
-    );
+        }
 
-    console.log(
-        "Order saved successfully:",
-        currentOrderID
-    );
+        const id = orderId.textContent.trim();
 
-    // OPEN WHATSAPP
+        const total = cart.reduce(
 
-    // window.location.href = whatsappURL;
+            (sum, item) =>
+                sum + item.rate * item.quantity,
 
-alert("Order saved successfully in Firebase!");
+            0
 
-} catch (error) {
+        );
 
-    console.error("Order saving failed:", error);
+        if (total > 10000000) {
 
-    alert(
-        "Unable to save order. Please check your connection and try again."
-    );
+            alert("Order total exceeds the allowed limit.");
 
-} finally {
+            return;
 
-    placeOrderButton.disabled = false;
+        }
 
-    placeOrderText.textContent =
-        `Place Order — ${formatPrice(total)}`;
-}
+        const url = messageURL();
+
+        const payload = {
+
+            customerName: nameInput.value.trim(),
+
+            customerPhone: phoneInput.value.trim(),
+
+            deadline: deadlineInput.value,
+
+            requirements: requirementsInput.value.trim(),
+
+            estimatedTotal: total,
+
+            services: cart.map(item => ({
+
+                ...item,
+
+                amount: item.rate * item.quantity
+
+            }))
+
+        };
+
+
+        // OPEN SEPARATE TAB BEFORE ASYNC OPERATION
+
+        const tab = window.open(
+            "about:blank",
+            "_blank"
+        );
+
+        if (tab) {
+
+            tab.opener = null;
+
+            tab.document.body.textContent =
+                "Saving your order. Please wait...";
+
+        }
+
+        busy = true;
+
+        syncControls();
+
+        persist();
+
+        try {
+
+            const { database, auth } =
+                await import("./firebase-config.js");
+
+            const { signInAnonymously } =
+                await import(
+
+                    "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js"
+
+                );
+
+            const {
+                ref,
+                get,
+                set,
+                serverTimestamp
+            } = await import(
+
+                "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js"
+
+            );
+
+
+            // CUSTOMER AUTHENTICATION
+
+            await auth.authStateReady();
+
+            if (!auth.currentUser) {
+
+                await signInAnonymously(auth);
+
+            }
+
+            if (!auth.currentUser.isAnonymous) {
+
+                throw new Error(
+
+                    "Use a separate customer browser session."
+
+                );
+
+            }
+
+            const orderRef = ref(
+                database,
+                "orders/" + id
+            );
+
+
+            // SAVE ORDER AND PREVENT DUPLICATE CREATION
+
+            try {
+
+                await set(orderRef, {
+
+                    ...payload,
+
+                    customerUid: auth.currentUser.uid,
+
+                    status: "pending",
+
+                    createdAt: serverTimestamp()
+
+                });
+
+            } catch (writeError) {
+
+                const existing = await get(orderRef);
+
+                const old = existing.val();
+
+                if (
+
+                    !old ||
+
+                    old.customerUid !== auth.currentUser.uid ||
+
+                    old.customerName !== payload.customerName ||
+
+                    old.customerPhone !== payload.customerPhone ||
+
+                    old.deadline !== payload.deadline ||
+
+                    old.requirements !== payload.requirements ||
+
+                    old.estimatedTotal !== total ||
+
+                    JSON.stringify(
+
+                        Object.values(old.services || {})
+                            .map(item => [
+                                item.key,
+                                item.quantity
+                            ])
+
+                    ) !== JSON.stringify(
+
+                        payload.services.map(item => [
+                            item.key,
+                            item.quantity
+                        ])
+
+                    )
+
+                ) {
+
+                    throw writeError;
+
+                }
+
+            }
+
+
+            // SAVE ORDER BEFORE OPENING WHATSAPP
+
+            saved = {
+                id: id
+            };
+
+            try {
+
+                localStorage.setItem(
+                    "studysupport_order_id",
+                    id
+                );
+
+            } catch (error) {
+
+                console.warn(error);
+
+            }
+
+            persist();
+
+            console.log(
+                "Order saved successfully:",
+                id
+            );
+
+
+            // OPEN WHATSAPP
+
+            openChat(url, tab);
+
+        } catch (error) {
+
+            if (tab && !tab.closed) {
+
+                tab.close();
+
+            }
+
+            console.error(
+                "Order saving failed:",
+                error
+            );
+
+            alert(
+
+                "Unable to save order. Please try again."
+
+            );
+
+        } finally {
+
+            busy = false;
+
+            renderCart();
+
+        }
 
     });
 
+
     // ========================================
-    // 16. INITIALIZE CHECKOUT
+    // 23. START NEW ORDER
     // ========================================
 
-    calculateServiceAmount();
+    newButton.addEventListener("click", () => {
 
-    renderCart();
+        if (busy) return;
 
-    console.log("StudySupport checkout initialized successfully.");
+        const confirmed = confirm(
 
-})();
+            "Start a new order? Your previous order " +
+            "remains saved in Firebase."
 
-// ========================================
-// WEBSITE LOADED
-// ========================================
+        );
 
-console.log("StudySupport website loaded successfully.");
+        if (!confirmed) return;
+
+        saved = null;
+
+        cart = [];
+
+        orderForm.reset();
+
+        orderId.textContent = "Pending";
+
+        try {
+
+            localStorage.removeItem(
+                "studysupport_order_id"
+            );
+
+        } catch (error) {
+
+            console.warn(error);
+
+        }
+
+        feedback.textContent = "";
+
+        calculateServiceAmount();
+
+        renderCart();
+
+    });
 
 
-// ========================================
-// PAYMENT REQUEST SYSTEM
-// ========================================
+    // ========================================
+    // 24. REQUEST PAYMENT
+    // ========================================
 
-(function () {
+    payButton.addEventListener("click", async () => {
 
-    const payButton =
-        document.getElementById("pay-upi");
+        if (!saved || busy) return;
 
-    if (!payButton) return;
+        busy = true;
 
-    payButton.addEventListener("click", async function () {
-
-        payButton.disabled = true;
+        syncControls();
 
         try {
 
@@ -956,54 +1396,104 @@ console.log("StudySupport website loaded successfully.");
 
             const { ref, get } =
                 await import(
+
                     "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js"
+
                 );
 
             await auth.authStateReady();
 
-            const orderID = localStorage.getItem(
-                "studysupport_order_id"
-            );
+            if (!auth.currentUser) {
 
-            if (!orderID || !auth.currentUser) {
-
-                alert("Please place your order first.");
-
-                return;
+                throw new Error(
+                    "Customer session unavailable."
+                );
 
             }
 
             const snapshot = await get(
-                ref(database, "orders/" + orderID)
+
+                ref(
+                    database,
+                    "orders/" + saved.id
+                )
+
             );
 
             if (
+
                 !snapshot.exists() ||
-                snapshot.val().customerUid !== auth.currentUser.uid
+
+                snapshot.val().customerUid !==
+                    auth.currentUser.uid
+
             ) {
 
-                alert("Order not found. Please place your order first.");
-
-                return;
+                throw new Error("Order unavailable.");
 
             }
 
+            persist();
+
             window.location.href =
+
                 "payment.html?order=" +
-                encodeURIComponent(orderID);
+
+                encodeURIComponent(saved.id);
 
         } catch (error) {
 
-            console.error("Payment request failed:", error);
+            console.error(
+                "Payment request failed:",
+                error
+            );
 
-            alert("Unable to open payment request. Please try again.");
+            alert(
+
+                "Unable to open payment. " +
+                "Use the original customer browser session."
+
+            );
 
         } finally {
 
-            payButton.disabled = false;
+            busy = false;
+
+            renderCart();
 
         }
 
     });
 
+
+    // ========================================
+    // 25. INITIALIZE CHECKOUT
+    // ========================================
+
+    calculateServiceAmount();
+
+    renderCart();
+
+
+    // RETURN FROM WHATSAPP / BROWSER BACK
+
+    window.addEventListener("pageshow", () => {
+
+        syncControls();
+
+    });
+
+    console.log(
+
+        "StudySupport checkout initialized successfully."
+
+    );
+
 })();
+
+
+// ========================================
+// WEBSITE LOADED
+// ========================================
+
+console.log("StudySupport website loaded successfully.");

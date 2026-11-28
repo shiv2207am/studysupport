@@ -1,6 +1,6 @@
 
 // ========================================
-// STUDYSUPPORT LIVE PAYMENT SYSTEM
+// FIREBASE IMPORTS
 // ========================================
 
 import {
@@ -11,18 +11,22 @@ import {
 import {
     ref,
     onValue,
-    push,
+    set,
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
 
 // ========================================
-// BUSINESS CONFIGURATION
+// PAYMENT CONFIGURATION
 // ========================================
 
-const UPI_ID = "YOUR_UPI_ID@upi";
+const UPI_ID = "8401985669@slc";
 
-const RECEIVER_NAME = "YOUR_ACCOUNT_NAME";
+const RECEIVER_NAME = "Prajapati Shivam";
+
+const QR_IMAGE = "assets/images/payment-qr.jpeg";
+
+const BUSINESS_WHATSAPP = "918401985669";
 
 
 // ========================================
@@ -40,27 +44,205 @@ const orderID = (params.get("order") || "").trim();
 // HTML ELEMENTS
 // ========================================
 
-const paymentCard =
-    document.getElementById("payment-card");
+const $ = id => document.getElementById(id);
 
-const waitingCard =
-    document.getElementById("payment-waiting");
+const paymentCard = $("payment-card");
 
-const paymentError =
-    document.getElementById("payment-error");
+const waitingCard = $("payment-waiting");
 
-let currentOrder = null;
+const verifiedCard = $("payment-verified");
+
+const paymentError = $("payment-error");
+
+const connectionMessage = $("payment-connection");
+
+const paymentOptions = $("payment-options");
+
+const rejectionCard = $("payment-rejection");
+
+const rejectionReason = $("rejection-reason");
+
+const showOptionsButton = $("show-payment-options");
+
+const qrContainer = $("payment-qr");
+
+const qrImage = $("slice-qr-image");
+
+const qrMessage = $("qr-message");
+
+const payButton = $("upi-payment-link");
+
+const payButtonText = $("pay-button-text");
+
+const confirmationForm = $("payment-confirmation-form");
+
+const transactionInput = $("transaction-id");
+
+const submitButton = $("submit-payment");
+
+const submitButtonText = $("submit-payment-text");
 
 
 // ========================================
-// PRICE FORMAT
+// APPLICATION STATE
+// ========================================
+
+let currentOrder = null;
+
+let orderLoaded = false;
+
+let submissionLoaded = false;
+
+let paymentSubmitted = false;
+
+let submitting = false;
+
+let connected = false;
+
+let listenerFailed = false;
+
+let showRejectedPaymentOptions = false;
+
+let lastRejectionReason = "";
+
+let renderScheduled = false;
+
+
+// ========================================
+// FORMAT PRICE
 // ========================================
 
 function formatPrice(amount) {
 
     return "₹" + Number(amount).toLocaleString("en-IN", {
+
         maximumFractionDigits: 2
+
     });
+
+}
+
+
+// ========================================
+// FORMAT DATE
+// ========================================
+
+function formatDate(timestamp) {
+
+    if (!Number.isFinite(timestamp)) {
+
+        return "--";
+
+    }
+
+    const date = new Date(timestamp);
+
+    if (Number.isNaN(date.getTime())) {
+
+        return "--";
+
+    }
+
+    return date.toLocaleString("en-IN", {
+
+        day: "2-digit",
+
+        month: "short",
+
+        year: "numeric",
+
+        hour: "2-digit",
+
+        minute: "2-digit",
+
+        hour12: true,
+
+        timeZone: "Asia/Kolkata"
+
+    });
+
+}
+
+
+// ========================================
+// VALIDATE APPROVED AMOUNTS
+// ========================================
+
+function validAmounts(order) {
+
+    const finalAmount = order.finalAmount;
+
+    const advanceAmount = order.advanceAmount;
+
+    return (
+
+        Number.isFinite(finalAmount) &&
+
+        Number.isFinite(advanceAmount) &&
+
+        finalAmount > 0 &&
+
+        advanceAmount > 0 &&
+
+        advanceAmount <= finalAmount &&
+
+        finalAmount <= 10000000 &&
+
+        Math.abs(
+
+            finalAmount * 100 -
+            Math.round(finalAmount * 100)
+
+        ) < 0.000001 &&
+
+        Math.abs(
+
+            advanceAmount * 100 -
+            Math.round(advanceAmount * 100)
+
+        ) < 0.000001
+
+    );
+
+}
+
+
+// ========================================
+// CALCULATE REMAINING BALANCE
+// ========================================
+
+function remainingBalance(order) {
+
+    return Math.round(
+
+        (order.finalAmount - order.advanceAmount) * 100
+
+    ) / 100;
+
+}
+
+
+// ========================================
+// CLEAR PAYMENT SCREENS
+// ========================================
+
+function clearScreens() {
+
+    paymentCard.hidden = true;
+
+    waitingCard.hidden = true;
+
+    verifiedCard.hidden = true;
+
+    paymentError.hidden = true;
+
+    payButton.removeAttribute("href");
+
+    payButton.onclick = null;
+
+    qrImage.onerror = null;
+
+    qrImage.removeAttribute("src");
 
 }
 
@@ -71,9 +253,9 @@ function formatPrice(amount) {
 
 function showError(message) {
 
-    paymentCard.hidden = true;
+    clearScreens();
 
-    waitingCard.hidden = true;
+    connectionMessage.hidden = true;
 
     paymentError.hidden = false;
 
@@ -83,19 +265,330 @@ function showError(message) {
 
 
 // ========================================
-// WAITING SCREEN
+// WAITING FOR ADMIN APPROVAL
 // ========================================
 
 function showWaiting() {
 
-    paymentError.hidden = true;
-
-    paymentCard.hidden = true;
+    clearScreens();
 
     waitingCard.hidden = false;
 
-    document.getElementById("waiting-order-id")
-        .textContent = orderID;
+    waitingCard.querySelector("h2").textContent =
+
+        "Waiting for Payment Approval";
+
+    $("waiting-order-id").textContent = orderID;
+
+    $("waiting-message").textContent =
+
+        "Please wait while we confirm your advance amount.";
+
+    waitingCard.querySelector(".waiting-spinner")
+        .hidden = false;
+
+    waitingCard.querySelector(".waiting-status")
+        .innerHTML =
+
+        '<i class="fa-solid fa-clock"></i> Awaiting Admin Approval';
+
+    waitingCard.querySelector(".waiting-qr-icon")
+        .hidden = false;
+
+    waitingCard.querySelectorAll(
+
+        ".payment-note, .auto-refresh-note"
+
+    ).forEach(element => {
+
+        element.hidden = false;
+
+    });
+
+}
+
+
+// ========================================
+// PAYMENT STATUS SCREEN
+// ========================================
+
+function showStatus(title, message) {
+
+    clearScreens();
+
+    waitingCard.hidden = false;
+
+    waitingCard.querySelector("h2").textContent = title;
+
+    $("waiting-order-id").textContent = orderID;
+
+    $("waiting-message").textContent = message;
+
+    waitingCard.querySelector(".waiting-spinner")
+        .hidden = true;
+
+    waitingCard.querySelector(".waiting-status")
+        .textContent = title;
+
+    waitingCard.querySelector(".waiting-qr-icon")
+        .hidden = true;
+
+    waitingCard.querySelectorAll(
+
+        ".payment-note, .auto-refresh-note"
+
+    ).forEach(element => {
+
+        element.hidden = true;
+
+    });
+
+}
+
+
+// ========================================
+// DISPLAY ORDER SUMMARY
+// ========================================
+
+function displaySummary(order) {
+
+    $("payment-order-id").textContent = orderID;
+
+    $("final-amount").textContent =
+
+        formatPrice(order.finalAmount);
+
+    $("advance-amount").textContent =
+
+        formatPrice(order.advanceAmount);
+
+    $("remaining-amount").textContent =
+
+        formatPrice(remainingBalance(order));
+
+    $("payable-amount").textContent =
+
+        formatPrice(order.advanceAmount);
+
+}
+
+
+// ========================================
+// DISPLAY SLICE QR AND UPI LINK
+// ========================================
+
+function configurePaymentOptions(order) {
+
+    const advanceAmount = order.advanceAmount;
+
+    paymentOptions.hidden = false;
+
+    qrContainer.hidden = false;
+
+    qrMessage.textContent =
+
+        "Scan QR and enter " +
+
+        formatPrice(advanceAmount) +
+
+        " manually.";
+
+    qrImage.onerror = function () {
+
+        if (
+
+            paymentCard.hidden ||
+            paymentOptions.hidden
+
+        ) return;
+
+        qrContainer.hidden = true;
+
+        qrMessage.textContent =
+
+            "QR image unavailable. Copy the UPI ID and pay " +
+
+            formatPrice(advanceAmount) +
+
+            " manually.";
+
+    };
+
+    qrImage.src = QR_IMAGE;
+
+
+    // GENERATE UPI PAYMENT LINK
+
+    const upiLink =
+
+        "upi://pay?" +
+
+        "pa=" + encodeURIComponent(UPI_ID) +
+
+        "&pn=" + encodeURIComponent(RECEIVER_NAME) +
+
+        "&am=" + advanceAmount.toFixed(2) +
+
+        "&cu=INR" +
+
+        "&tn=" + encodeURIComponent(orderID);
+
+
+    // DETECT MOBILE DEVICE
+
+    const isMobile =
+
+        /Android|iPhone|iPad|iPod/i.test(
+
+            navigator.userAgent
+
+        ) ||
+
+        (
+
+            navigator.platform === "MacIntel" &&
+
+            navigator.maxTouchPoints > 1
+
+        );
+
+
+    // MOBILE PAYMENT BUTTON
+
+    if (isMobile) {
+
+        payButton.href = upiLink;
+
+        payButtonText.textContent =
+
+            "Pay " +
+
+            formatPrice(advanceAmount) +
+
+            " via UPI";
+
+        payButton.onclick = function (event) {
+
+            if (
+
+                !connected ||
+
+                listenerFailed ||
+
+                submitting ||
+
+                paymentSubmitted ||
+
+                !currentOrder ||
+
+                currentOrder.status !== "approved"
+
+            ) {
+
+                event.preventDefault();
+
+                alert("Payment is currently unavailable.");
+
+            }
+
+        };
+
+    } else {
+
+        // DESKTOP PAYMENT BUTTON
+
+        payButton.href = "#payment-qr";
+
+        payButtonText.textContent = "Scan QR to Pay";
+
+        payButton.onclick = function (event) {
+
+            event.preventDefault();
+
+            if (qrContainer.hidden) {
+
+                alert(
+
+                    "Copy the UPI ID and pay " +
+
+                    formatPrice(advanceAmount)
+
+                );
+
+                return;
+
+            }
+
+            qrContainer.scrollIntoView({
+
+                behavior: window.matchMedia(
+
+                    "(prefers-reduced-motion: reduce)"
+
+                ).matches ? "auto" : "smooth",
+
+                block: "center"
+
+            });
+
+        };
+
+    }
+
+}
+
+
+// ========================================
+// UPDATE SUBMISSION BUTTON
+// ========================================
+
+function updateSubmitButton() {
+
+    const rejected = Boolean(
+
+        currentOrder?.paymentRejectionReason
+
+    );
+
+    submitButton.disabled =
+
+        submitting ||
+
+        paymentSubmitted ||
+
+        !connected ||
+
+        listenerFailed ||
+
+        !orderLoaded ||
+
+        !submissionLoaded ||
+
+        currentOrder?.status !== "approved";
+
+    transactionInput.disabled = submitting;
+
+    if (submitting) {
+
+        submitButtonText.textContent = "Submitting...";
+
+    } else if (paymentSubmitted) {
+
+        submitButtonText.textContent =
+
+            "Payment Details Submitted";
+
+    } else if (rejected) {
+
+        submitButtonText.textContent = "Resubmit UTR";
+
+    } else {
+
+        submitButtonText.textContent =
+
+            "Submit Payment Details";
+
+    }
 
 }
 
@@ -106,17 +599,7 @@ function showWaiting() {
 
 function showPayment(order) {
 
-    const finalAmount = Number(order.finalAmount);
-
-    const advanceAmount = Number(order.advanceAmount);
-
-    if (
-        !Number.isFinite(finalAmount) ||
-        !Number.isFinite(advanceAmount) ||
-        finalAmount <= 0 ||
-        advanceAmount <= 0 ||
-        advanceAmount > finalAmount
-    ) {
+    if (!validAmounts(order)) {
 
         showError("Invalid approved payment amount.");
 
@@ -124,116 +607,224 @@ function showPayment(order) {
 
     }
 
+    clearScreens();
+
+    paymentCard.hidden = false;
+
+    displaySummary(order);
+
+    const reason = String(
+
+        order.paymentRejectionReason || ""
+
+    ).trim();
+
+    const rejected = reason.length > 0;
+
+
+    // RESET RETRY STATE AFTER A NEW REJECTION
+
+    if (reason !== lastRejectionReason) {
+
+        showRejectedPaymentOptions = false;
+
+        transactionInput.value = "";
+
+        lastRejectionReason = reason;
+
+    }
+
+
+    // REJECTED PAYMENT SCREEN
+
+    if (rejected) {
+
+        rejectionCard.hidden = false;
+
+        rejectionReason.textContent = reason;
+
+        $("confirmation-title").textContent =
+
+            "Resubmit Payment Details";
+
+        $("confirmation-description").textContent =
+
+            "Enter the correct transaction reference " +
+
+            "from your completed UPI payment.";
+
+        transactionInput.placeholder =
+
+            "Enter correct UTR";
+
+        if (showRejectedPaymentOptions) {
+
+            configurePaymentOptions(order);
+
+            showOptionsButton.hidden = true;
+
+        } else {
+
+            paymentOptions.hidden = true;
+
+            showOptionsButton.hidden = false;
+
+        }
+
+    } else {
+
+        // NORMAL APPROVED PAYMENT SCREEN
+
+        rejectionCard.hidden = true;
+
+        rejectionReason.textContent = "";
+
+        showOptionsButton.hidden = true;
+
+        $("confirmation-title").textContent =
+
+            "Already Paid?";
+
+        $("confirmation-description").textContent =
+
+            "Submit your transaction reference " +
+
+            "for payment verification.";
+
+        transactionInput.placeholder =
+
+            "Enter transaction reference";
+
+        configurePaymentOptions(order);
+
+    }
+
+    updateSubmitButton();
+
+}
+
+
+// ========================================
+// SHOW PAYMENT OPTIONS AFTER REJECTION
+// ========================================
+
+showOptionsButton.addEventListener("click", function () {
+
     if (
-        UPI_ID === "8401985669-1@naviaxis" ||
-        RECEIVER_NAME === "SHIVAM PRAJAPATI" 
+
+        !connected ||
+
+        listenerFailed ||
+
+        !currentOrder ||
+
+        currentOrder.status !== "approved" ||
+
+        paymentSubmitted ||
+
+        submitting
+
+    ) return;
+
+    const confirmed = confirm(
+
+        "Only continue if you have NOT already paid. " +
+
+        "Have you confirmed that no payment was completed?"
+
+    );
+
+    if (!confirmed) return;
+
+    showRejectedPaymentOptions = true;
+
+    renderOrder();
+
+});
+
+
+// ========================================
+// VERIFIED PAYMENT SCREEN
+// ========================================
+
+function showVerified(order) {
+
+    if (
+
+        !validAmounts(order) ||
+
+        !Number.isFinite(order.verifiedAt) ||
+
+        order.verifiedAt <= 0
+
     ) {
 
-        showError("UPI account is not configured.");
+        showError(
+
+            "Verified payment details are unavailable. " +
+
+            "Please contact StudySupport."
+
+        );
 
         return;
 
     }
 
-    const remainingAmount =
-        Math.round((finalAmount - advanceAmount) * 100) / 100;
+    clearScreens();
 
-    paymentError.hidden = true;
+    verifiedCard.hidden = false;
 
-    waitingCard.hidden = true;
+    $("verified-order-id").textContent = orderID;
 
-    paymentCard.hidden = false;
+    $("verified-paid-amount").textContent =
 
+        formatPrice(order.advanceAmount);
 
-    // DISPLAY PAYMENT DETAILS
+    $("verified-final-amount").textContent =
 
-    document.getElementById("payment-order-id")
-        .textContent = orderID;
+        formatPrice(order.finalAmount);
 
-    document.getElementById("final-amount")
-        .textContent = formatPrice(finalAmount);
+    $("verified-advance").textContent =
 
-    document.getElementById("advance-amount")
-        .textContent = formatPrice(advanceAmount);
+        formatPrice(order.advanceAmount);
 
-    document.getElementById("remaining-amount")
-        .textContent = formatPrice(remainingAmount);
+    $("verified-balance").textContent =
 
-    document.getElementById("payable-amount")
-        .textContent = formatPrice(advanceAmount);
+        formatPrice(remainingBalance(order));
 
-    document.getElementById("receiver-name")
-        .textContent = RECEIVER_NAME;
+    $("verified-date").textContent =
 
-    document.getElementById("receiver-upi")
-        .textContent = UPI_ID;
+        formatDate(order.verifiedAt);
 
 
-    // GENERATE UPI LINK
+    // WHATSAPP SUPPORT MESSAGE
 
-    const upiParams = new URLSearchParams({
+    const message =
 
-        pa: UPI_ID,
+        "*STUDYSUPPORT - ORDER UPDATE*\n\n" +
 
-        pn: RECEIVER_NAME,
+        "Order ID: " + orderID + "\n" +
 
-        am: advanceAmount.toFixed(2),
+        "Advance Verified: " +
 
-        cu: "INR",
+        formatPrice(order.advanceAmount) + "\n" +
 
-        tn: "StudySupport " + orderID
+        "Remaining Balance: " +
 
-    });
+        formatPrice(remainingBalance(order)) + "\n\n" +
 
-    const upiLink =
-        "upi://pay?" + upiParams.toString();
+        "Please provide an update regarding my order.";
 
-    document.getElementById("upi-payment-link")
-        .href = upiLink;
+    $("payment-support").href =
 
-    document.getElementById("pay-button-text")
-        .textContent =
-            "Pay " + formatPrice(advanceAmount) + " via UPI";
+        "https://wa.me/" +
 
+        BUSINESS_WHATSAPP +
 
-    // GENERATE QR CODE
+        "?text=" +
 
-    const qrContainer =
-        document.getElementById("payment-qr");
-
-    qrContainer.innerHTML = "";
-
-    qrContainer.hidden = false;
-
-    try {
-
-        new window.QRCode(qrContainer, {
-
-            text: upiLink,
-
-            width: 200,
-
-            height: 200,
-
-            colorDark: "#000000",
-
-            colorLight: "#FFFFFF",
-
-            correctLevel: window.QRCode.CorrectLevel.M
-
-        });
-
-    } catch (error) {
-
-        qrContainer.hidden = true;
-
-        document.getElementById("qr-message")
-            .textContent =
-                "QR unavailable. Please use the UPI ID.";
-
-        console.error(error);
-
-    }
+        encodeURIComponent(message);
 
 }
 
@@ -242,14 +833,27 @@ function showPayment(order) {
 // COPY UPI ID
 // ========================================
 
-document.getElementById("copy-upi")
-    .addEventListener("click", async function () {
+$("copy-upi").addEventListener(
+
+    "click",
+
+    async function () {
 
         try {
 
             await navigator.clipboard.writeText(UPI_ID);
 
-            this.textContent = "UPI ID Copied!";
+            this.innerHTML =
+
+                '<i class="fa-solid fa-check"></i> UPI ID Copied!';
+
+            setTimeout(() => {
+
+                this.innerHTML =
+
+                    '<i class="fa-solid fa-copy"></i> Copy UPI ID';
+
+            }, 2000);
 
         } catch (error) {
 
@@ -257,52 +861,252 @@ document.getElementById("copy-upi")
 
         }
 
+    }
+
+);
+
+
+// ========================================
+// SCHEDULE LIVE RENDER
+// ========================================
+
+function scheduleRender() {
+
+    if (renderScheduled) return;
+
+    renderScheduled = true;
+
+    queueMicrotask(() => {
+
+        renderScheduled = false;
+
+        renderOrder();
+
     });
 
+}
+
 
 // ========================================
-// SUBMIT PAYMENT REFERENCE
+// RENDER LIVE ORDER STATUS
 // ========================================
 
-document.getElementById("payment-confirmation-form")
-    .addEventListener("submit", async function (event) {
+function renderOrder() {
+
+    if (listenerFailed) return;
+
+    if (!orderLoaded || !submissionLoaded) {
+
+        return;
+
+    }
+
+    if (!currentOrder) {
+
+        showError("Order not found.");
+
+        return;
+
+    }
+
+    if (!connected) {
+
+        clearScreens();
+
+        connectionMessage.hidden = false;
+
+        connectionMessage.textContent =
+
+            "Connection lost. Reconnecting to payment system...";
+
+        return;
+
+    }
+
+    connectionMessage.hidden = true;
+
+
+    // HANDLE LIVE ORDER STATUS
+
+    switch (currentOrder.status) {
+
+        case "pending":
+
+            showWaiting();
+
+            break;
+
+
+        case "approved":
+
+            if (submitting) {
+
+                showStatus(
+
+                    "Submitting Payment Details",
+
+                    "Please wait while your transaction " +
+
+                    "reference is being submitted."
+
+                );
+
+            } else if (paymentSubmitted) {
+
+                showRejectedPaymentOptions = false;
+
+                showStatus(
+
+                    "Awaiting Payment Verification",
+
+                    "Your transaction reference has been submitted. " +
+
+                    "Please wait for verification. Do not pay again."
+
+                );
+
+            } else {
+
+                showPayment(currentOrder);
+
+            }
+
+            break;
+
+
+        case "payment_submitted":
+
+            showStatus(
+
+                "Awaiting Payment Verification",
+
+                "Your payment details are being verified. " +
+
+                "Please do not pay again."
+
+            );
+
+            break;
+
+
+        case "paid":
+
+            showVerified(currentOrder);
+
+            break;
+
+
+        case "completed":
+
+            showStatus(
+
+                "Order Completed",
+
+                "Thank you for choosing StudySupport."
+
+            );
+
+            break;
+
+
+        case "cancelled":
+
+            showError("This order has been cancelled.");
+
+            break;
+
+
+        default:
+
+            showError("Unknown order status.");
+
+    }
+
+    updateSubmitButton();
+
+}
+
+
+// ========================================
+// SUBMIT TRANSACTION ID / UTR
+// ========================================
+
+confirmationForm.addEventListener(
+
+    "submit",
+
+    async function (event) {
 
         event.preventDefault();
 
-        if (!currentOrder ||
-            currentOrder.status !== "approved") {
+        if (submitting || paymentSubmitted) return;
 
-            alert("Payment is not approved yet.");
+        if (
+
+            !connected ||
+
+            listenerFailed ||
+
+            !orderLoaded ||
+
+            !submissionLoaded ||
+
+            !currentOrder ||
+
+            currentOrder.status !== "approved" ||
+
+            !validAmounts(currentOrder) ||
+
+            auth.currentUser?.uid !== currentOrder.customerUid
+
+        ) {
+
+            alert("Payment submission is currently unavailable.");
 
             return;
 
         }
 
-        const transactionID = document
-            .getElementById("transaction-id")
-            .value.trim();
 
-        if (!/^[A-Za-z0-9-]{6,50}$/.test(transactionID)) {
+        // NORMALIZE TRANSACTION ID
 
-            alert("Please enter a valid transaction reference.");
+        const transactionID =
+
+            transactionInput.value.trim().toUpperCase();
+
+
+        // VALIDATE TRANSACTION ID
+
+        if (!/^[A-Z0-9-]{6,50}$/.test(transactionID)) {
+
+            alert("Enter a valid transaction ID or UTR.");
 
             return;
 
         }
 
-        const button = this.querySelector(
-            'button[type="submit"]'
-        );
+        submitting = true;
 
-        button.disabled = true;
+        showRejectedPaymentOptions = false;
+
+        updateSubmitButton();
+
+        scheduleRender();
 
         try {
 
-            await push(
+            await set(
 
                 ref(
+
                     database,
-                    "paymentSubmissions/" + orderID
+
+                    "paymentSubmissions/" +
+
+                    orderID +
+
+                    "/advance"
+
                 ),
 
                 {
@@ -315,32 +1119,59 @@ document.getElementById("payment-confirmation-form")
 
             );
 
-            alert(
-                "Payment details submitted. Awaiting verification."
+            transactionInput.value = "";
+
+            console.log(
+
+                "Payment reference submitted successfully."
+
             );
 
-            button.textContent = "Payment Details Submitted";
+            // The Firebase listener controls paymentSubmitted.
+            // Do not manually mark the payment as verified.
 
         } catch (error) {
 
-            console.error(error);
+            console.error(
 
-            alert("Unable to submit payment details.");
+                "Payment submission error:", error
 
-            button.disabled = false;
+            );
+
+            alert(
+
+                "Unable to submit payment details. " +
+
+                "If you have already paid, do not pay again. " +
+
+                "Please contact StudySupport if needed."
+
+            );
+
+        } finally {
+
+            submitting = false;
+
+            updateSubmitButton();
+
+            scheduleRender();
 
         }
 
-    });
+    }
+
+);
 
 
 // ========================================
-// LIVE FIREBASE PAYMENT LISTENER
+// FIREBASE LIVE CONNECTION
 // ========================================
 
 async function initializePayment() {
 
     try {
+
+        // VALIDATE ORDER ID
 
         if (!/^[A-Za-z0-9_-]{1,80}$/.test(orderID)) {
 
@@ -350,93 +1181,249 @@ async function initializePayment() {
 
         }
 
+
+        // CHECK CUSTOMER AUTHENTICATION
+
         await auth.authStateReady();
 
         if (!auth.currentUser) {
 
             showError(
-                "Order session not found. Please use your original browser."
+
+                "Please open this order in your original browser."
+
             );
 
             return;
 
         }
 
+        const customerUID = auth.currentUser.uid;
+
+
+        // ORDER REFERENCE
+
         const orderRef = ref(
+
             database,
+
             "orders/" + orderID
+
         );
 
-        onValue(orderRef, snapshot => {
 
-            if (!snapshot.exists()) {
+        // PAYMENT SUBMISSION REFERENCE
 
-                showError("Order not found.");
+        const submissionRef = ref(
 
-                return;
+            database,
 
-            }
+            "paymentSubmissions/" +
 
-            const order = snapshot.val();
+            orderID +
 
-            if (order.customerUid !== auth.currentUser.uid) {
+            "/advance"
 
-                showError("You cannot access this order.");
+        );
 
-                return;
 
-            }
+        // CHECK FIREBASE CONNECTION
 
-            currentOrder = order;
+        onValue(
 
-            console.log("Live order status:", order.status);
+            ref(database, ".info/connected"),
 
-            if (order.status === "pending") {
+            snapshot => {
 
-                showWaiting();
+                connected = snapshot.val() === true;
 
-            } else if (order.status === "approved") {
+                if (listenerFailed) return;
 
-                showPayment(order);
+                if (!connected) {
 
-            } else if (order.status === "payment_submitted") {
+                    clearScreens();
 
-                showError("Payment is awaiting verification.");
+                    connectionMessage.hidden = false;
 
-            } else if (order.status === "paid") {
+                    connectionMessage.textContent =
 
-                showError("Payment has been verified.");
+                        "Connecting to payment system...";
 
-            } else if (order.status === "completed") {
+                }
 
-                showError("Your order has been completed.");
-
-            } else if (order.status === "cancelled") {
-
-                showError("This order has been cancelled.");
-
-            } else {
-
-                showError("Unknown order status.");
+                scheduleRender();
 
             }
 
-        }, error => {
+        );
 
-            console.error("Firebase listener error:", error);
 
-            showError("Unable to access order details.");
+        // LIVE ORDER LISTENER
 
-        });
+        onValue(
+
+            orderRef,
+
+            snapshot => {
+
+                if (!snapshot.exists()) {
+
+                    currentOrder = null;
+
+                    orderLoaded = false;
+
+                    listenerFailed = true;
+
+                    showError("Order not found.");
+
+                    return;
+
+                }
+
+                const order = snapshot.val();
+
+
+                // VERIFY ORDER OWNERSHIP
+
+                if (
+
+                    !auth.currentUser ||
+
+                    auth.currentUser.uid !== customerUID ||
+
+                    order.customerUid !== customerUID
+
+                ) {
+
+                    currentOrder = null;
+
+                    orderLoaded = false;
+
+                    listenerFailed = true;
+
+                    showError("You cannot access this order.");
+
+                    return;
+
+                }
+
+                currentOrder = order;
+
+                orderLoaded = true;
+
+                console.log(
+
+                    "Live order status:", order.status
+
+                );
+
+                scheduleRender();
+
+            },
+
+            error => {
+
+                currentOrder = null;
+
+                orderLoaded = false;
+
+                listenerFailed = true;
+
+                console.error(
+
+                    "Order listener error:", error
+
+                );
+
+                showError(
+
+                    "Unable to access order details."
+
+                );
+
+            }
+
+        );
+
+
+        // LIVE PAYMENT SUBMISSION LISTENER
+
+        onValue(
+
+            submissionRef,
+
+            snapshot => {
+
+                const previouslySubmitted = paymentSubmitted;
+
+                paymentSubmitted = snapshot.exists();
+
+                submissionLoaded = true;
+
+
+                // RESET RETRY CONTROLS AFTER ADMIN ACTION
+
+                if (
+
+                    previouslySubmitted &&
+
+                    !paymentSubmitted
+
+                ) {
+
+                    showRejectedPaymentOptions = false;
+
+                    transactionInput.value = "";
+
+                }
+
+                scheduleRender();
+
+            },
+
+            error => {
+
+                submissionLoaded = false;
+
+                listenerFailed = true;
+
+                console.error(
+
+                    "Submission listener error:", error
+
+                );
+
+                showError(
+
+                    "Unable to check payment submissions."
+
+                );
+
+            }
+
+        );
 
     } catch (error) {
 
-        console.error(error);
+        console.error(
 
-        showError("Unable to connect to payment system.");
+            "Firebase connection error:", error
+
+        );
+
+        showError(
+
+            "Unable to connect to payment system."
+
+        );
 
     }
 
 }
+
+
+// ========================================
+// INITIALIZE PAYMENT SYSTEM
+// ========================================
 
 initializePayment();

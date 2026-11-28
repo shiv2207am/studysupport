@@ -2050,3 +2050,264 @@ body.modal-open {
 .auto-refresh-note i {
     margin-right: 6px;
 }
+
+#payment-qr {
+    width: 280px;
+    max-width: 100%;
+    margin: 20px auto;
+    padding: 10px;
+    background: #FFFFFF;
+    border-radius: 12px;
+}
+
+#payment-qr img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* ========================================
+   FINAL SLICE PAYMENT DESIGN
+======================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+.payment-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.payment-qr-section {
+    text-align: center;
+    background: #080B12;
+    border: 1px solid #252B36;
+    border-radius: 16px;
+    padding: 25px 15px;
+    margin: 25px 0;
+}
+
+#payable-amount {
+    color: #C6FF00;
+    font-size: 42px;
+    margin: 10px 0 20px;
+}
+
+/* ORIGINAL SLICE QR IMAGE */
+
+#payment-qr {
+    width: 280px;
+    max-width: 100%;
+    background: #FFFFFF;
+    border-radius: 12px;
+    padding: 10px;
+    margin: 20px auto;
+    box-sizing: border-box;
+    scroll-margin-top: 120px;
+}
+
+#payment-qr img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+/* PAYMENT INSTRUCTIONS */
+
+#qr-message {
+    color: #FBBF24;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+/* COPY UPI ID */
+
+#copy-upi {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    padding: 10px 18px;
+    font-size: 13px;
+    margin: 10px auto;
+}
+
+/* SUPPORTED APPS */
+
+.supported-apps-label {
+    color: #9CA3AF;
+    font-size: 12px;
+    margin: 20px 0 10px;
+    text-align: center;
+}
+
+/* SMALL APP ICONS */
+
+.payment-apps {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 10px 0 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+}
+
+.payment-apps img {
+    display: block;
+    width: 30px;
+    height: 30px;
+    min-width: 0;
+    max-width: 30px;
+    object-fit: contain;
+    background: transparent;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    box-shadow: none;
+}
+
+/* PAYMENT BUTTON */
+
+.payment-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin: 15px 0;
+}
+
+/* WAITING SCREEN */
+
+.waiting-content {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.waiting-spinner {
+    width: 65px;
+    height: 65px;
+    border: 5px solid #252B36;
+    border-top-color: #C6FF00;
+    border-radius: 50%;
+    margin: 0 auto 30px;
+    animation: payment-spin 1s linear infinite;
+}
+
+@keyframes payment-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.waiting-content h2 {
+    color: #F5F7FA;
+    margin-bottom: 20px;
+}
+
+.waiting-content p {
+    color: #9CA3AF;
+    margin: 12px 0;
+}
+
+.waiting-content strong {
+    color: #C6FF00;
+    overflow-wrap: anywhere;
+}
+
+.waiting-status {
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    color: #FBBF24;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 25px 0;
+}
+
+.waiting-status i {
+    margin-right: 8px;
+}
+
+.waiting-qr-icon {
+    font-size: 65px;
+    color: #9CA3AF;
+    margin: 25px 0 15px;
+}
+
+.waiting-content .auto-refresh-note {
+    color: #FBBF24;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 20px;
+}
+
+.auto-refresh-note i {
+    margin-right: 6px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    .payment-card {
+        padding: 18px;
+    }
+
+    .payment-qr-section {
+        padding: 20px 10px;
+    }
+
+    #payment-qr {
+        width: 260px;
+        max-width: 100%;
+        padding: 8px;
+    }
+
+    #payable-amount {
+        font-size: 36px;
+    }
+
+    .payment-apps {
+        gap: 12px;
+    }
+
+    .payment-apps img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .checkout-row {
+        gap: 10px;
+        font-size: 13px;
+    }
+
+    .checkout-row strong {
+        overflow-wrap: anywhere;
+        text-align: right;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .waiting-spinner {
+        animation: none;
+    }
+
+}
