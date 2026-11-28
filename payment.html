@@ -63,6 +63,43 @@
 
                 <p id="payment-error" role="alert" hidden></p>
 
+                <div class="payment-card" id="payment-waiting" hidden>
+
+    <div class="waiting-content">
+
+        <div class="waiting-spinner"></div>
+
+        <h2>Waiting for Payment Approval</h2>
+
+        <p>Order ID: <strong id="waiting-order-id"></strong></p>
+
+        <p id="waiting-message">
+            Please wait while we confirm your advance amount.
+        </p>
+
+        <div class="waiting-status">
+            <i class="fa-solid fa-clock"></i>
+            Awaiting Admin Approval
+        </div>
+
+        <div class="waiting-qr-icon">
+    <i class="fa-solid fa-qrcode"></i>
+</div>
+
+<p class="payment-note">
+    Your payment QR code will appear automatically
+    once your payment request is approved.
+</p>
+
+<p class="auto-refresh-note">
+    <i class="fa-solid fa-arrows-rotate"></i>
+    You do not need to refresh this page.
+</p>
+
+    </div>
+
+</div>
+
                 <div class="payment-card" id="payment-card" hidden>
 
                     <h2>
@@ -236,7 +273,7 @@
 
     <!-- PAYMENT JAVASCRIPT -->
 
-    <script src="payment.js"></script>
+    <script type="module" src="payment.js"></script>
 
 </body>
 

@@ -1970,3 +1970,83 @@ body.modal-open {
     }
 
 }
+
+/* ========================================
+   LIVE PAYMENT WAITING SCREEN
+======================================== */
+
+.waiting-content {
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.waiting-spinner {
+    width: 65px;
+    height: 65px;
+    border: 5px solid #252B36;
+    border-top-color: #C6FF00;
+    border-radius: 50%;
+    margin: 0 auto 30px;
+    animation: payment-spin 1s linear infinite;
+}
+
+@keyframes payment-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.waiting-content h2 {
+    color: #F5F7FA;
+    margin-bottom: 20px;
+}
+
+.waiting-content p {
+    color: #9CA3AF;
+    margin: 12px 0;
+}
+
+.waiting-content strong {
+    color: #C6FF00;
+}
+
+.waiting-status {
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.3);
+    color: #FBBF24;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 25px 0;
+}
+
+.waiting-status i {
+    margin-right: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .waiting-spinner {
+        animation: none;
+    }
+}
+
+/* WAITING SCREEN QR ICON */
+
+.waiting-qr-icon {
+    font-size: 65px;
+    color: #9CA3AF;
+    text-align: center;
+    margin: 25px 0 15px;
+}
+
+/* AUTO REFRESH MESSAGE */
+
+.waiting-content .auto-refresh-note {
+    color: #FBBF24;
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 20px;
+}
+
+.auto-refresh-note i {
+    margin-right: 6px;
+}

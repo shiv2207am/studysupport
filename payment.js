@@ -1,28 +1,32 @@
 
 // ========================================
-// STUDYSUPPORT UPI PAYMENT SYSTEM
+// STUDYSUPPORT LIVE PAYMENT SYSTEM
 // ========================================
 
+import {
+    database,
+    auth
+} from "./firebase-config.js";
 
-// ========================================
-// 1. BUSINESS CONFIGURATION
-// ========================================
-
-// ENTER YOUR ACTUAL UPI ID HERE
-
-const UPI_ID = "8401985669-1@naviaxis";
-
-// ENTER YOUR ACCOUNT HOLDER NAME HERE
-
-const RECEIVER_NAME = "SHIVAM PRAJAPATI";
-
-// BUSINESS WHATSAPP NUMBER
-
-const BUSINESS_WHATSAPP = "918401985669";
+import {
+    ref,
+    onValue,
+    push,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
 
 // ========================================
-// 2. READ PAYMENT LINK DETAILS
+// BUSINESS CONFIGURATION
+// ========================================
+
+const UPI_ID = "YOUR_UPI_ID@upi";
+
+const RECEIVER_NAME = "YOUR_ACCOUNT_NAME";
+
+
+// ========================================
+// ORDER ID
 // ========================================
 
 const params = new URLSearchParams(
@@ -31,29 +35,45 @@ const params = new URLSearchParams(
 
 const orderID = (params.get("order") || "").trim();
 
-const finalAmount = Number(params.get("total"));
-
-const advanceAmount = Number(params.get("advance"));
-
 
 // ========================================
-// 3. HTML ELEMENTS
+// HTML ELEMENTS
 // ========================================
 
 const paymentCard =
     document.getElementById("payment-card");
 
+const waitingCard =
+    document.getElementById("payment-waiting");
+
 const paymentError =
     document.getElementById("payment-error");
 
+let currentOrder = null;
+
 
 // ========================================
-// 4. ERROR HANDLING
+// PRICE FORMAT
+// ========================================
+
+function formatPrice(amount) {
+
+    return "₹" + Number(amount).toLocaleString("en-IN", {
+        maximumFractionDigits: 2
+    });
+
+}
+
+
+// ========================================
+// ERROR SCREEN
 // ========================================
 
 function showError(message) {
 
     paymentCard.hidden = true;
+
+    waitingCard.hidden = true;
 
     paymentError.hidden = false;
 
@@ -63,51 +83,53 @@ function showError(message) {
 
 
 // ========================================
-// 5. PRICE FORMAT
+// WAITING SCREEN
 // ========================================
 
-function formatPrice(amount) {
+function showWaiting() {
 
-    return "₹" + amount.toLocaleString("en-IN", {
-        maximumFractionDigits: 2
-    });
+    paymentError.hidden = true;
+
+    paymentCard.hidden = true;
+
+    waitingCard.hidden = false;
+
+    document.getElementById("waiting-order-id")
+        .textContent = orderID;
 
 }
 
 
 // ========================================
-// 6. PAYMENT INITIALIZATION
+// APPROVED PAYMENT SCREEN
 // ========================================
 
-function initializePayment() {
+function showPayment(order) {
+
+    const finalAmount = Number(order.finalAmount);
+
+    const advanceAmount = Number(order.advanceAmount);
 
     if (
-        !/^[A-Za-z0-9_-]{1,80}$/.test(orderID) ||
         !Number.isFinite(finalAmount) ||
         !Number.isFinite(advanceAmount) ||
         finalAmount <= 0 ||
         advanceAmount <= 0 ||
-        advanceAmount > finalAmount ||
-        finalAmount > 10000000
+        advanceAmount > finalAmount
     ) {
 
-        showError(
-            "Invalid payment link. Please contact StudySupport."
-        );
+        showError("Invalid approved payment amount.");
 
         return;
 
     }
 
     if (
-        UPI_ID === "YOUR_UPI_ID@upi" ||
-        RECEIVER_NAME === "YOUR_ACCOUNT_NAME" ||
-        !/^[^\s@]+@[^\s@]+$/.test(UPI_ID)
+        UPI_ID === "8401985669-1@naviaxis" ||
+        RECEIVER_NAME === "SHIVAM PRAJAPATI" 
     ) {
 
-        showError(
-            "Payment account is not configured."
-        );
+        showError("UPI account is not configured.");
 
         return;
 
@@ -116,8 +138,14 @@ function initializePayment() {
     const remainingAmount =
         Math.round((finalAmount - advanceAmount) * 100) / 100;
 
+    paymentError.hidden = true;
 
-    // DISPLAY PAYMENT INFORMATION
+    waitingCard.hidden = true;
+
+    paymentCard.hidden = false;
+
+
+    // DISPLAY PAYMENT DETAILS
 
     document.getElementById("payment-order-id")
         .textContent = orderID;
@@ -141,9 +169,7 @@ function initializePayment() {
         .textContent = UPI_ID;
 
 
-    // ========================================
-    // 7. GENERATE UPI PAYMENT LINK
-    // ========================================
+    // GENERATE UPI LINK
 
     const upiParams = new URLSearchParams({
 
@@ -162,9 +188,6 @@ function initializePayment() {
     const upiLink =
         "upi://pay?" + upiParams.toString();
 
-
-    // CONNECT PAYMENT BUTTON
-
     document.getElementById("upi-payment-link")
         .href = upiLink;
 
@@ -173,134 +196,247 @@ function initializePayment() {
             "Pay " + formatPrice(advanceAmount) + " via UPI";
 
 
-    // ========================================
-    // 8. GENERATE SCANNABLE QR CODE
-    // ========================================
+    // GENERATE QR CODE
 
     const qrContainer =
         document.getElementById("payment-qr");
 
     qrContainer.innerHTML = "";
 
-    if (typeof QRCode !== "undefined") {
+    qrContainer.hidden = false;
 
-        try {
+    try {
 
-            new QRCode(qrContainer, {
+        new window.QRCode(qrContainer, {
 
-                text: upiLink,
+            text: upiLink,
 
-                width: 200,
+            width: 200,
 
-                height: 200,
+            height: 200,
 
-                colorDark: "#000000",
+            colorDark: "#000000",
 
-                colorLight: "#FFFFFF",
+            colorLight: "#FFFFFF",
 
-                correctLevel: QRCode.CorrectLevel.M
+            correctLevel: window.QRCode.CorrectLevel.M
 
-            });
+        });
 
-        } catch (error) {
-
-            qrContainer.hidden = true;
-
-            document.getElementById("qr-message")
-                .textContent =
-                    "QR unavailable. Use the UPI ID or payment button.";
-
-        }
-
-    } else {
+    } catch (error) {
 
         qrContainer.hidden = true;
 
         document.getElementById("qr-message")
             .textContent =
-                "QR library unavailable. Copy the UPI ID to pay.";
+                "QR unavailable. Please use the UPI ID.";
+
+        console.error(error);
 
     }
 
-
-    // ========================================
-    // 9. COPY UPI ID
-    // ========================================
-
-    document.getElementById("copy-upi")
-        .addEventListener("click", async function () {
-
-            try {
-
-                await navigator.clipboard.writeText(UPI_ID);
-
-                this.textContent = "UPI ID Copied!";
-
-            } catch (error) {
-
-                alert("Copy this UPI ID: " + UPI_ID);
-
-            }
-
-        });
+}
 
 
-    // ========================================
-    // 10. SUBMIT PAYMENT DETAILS
-    // ========================================
+// ========================================
+// COPY UPI ID
+// ========================================
 
-    document.getElementById("payment-confirmation-form")
-        .addEventListener("submit", function (event) {
+document.getElementById("copy-upi")
+    .addEventListener("click", async function () {
 
-            event.preventDefault();
+        try {
 
-            const transactionID = document
-                .getElementById("transaction-id")
-                .value.trim();
+            await navigator.clipboard.writeText(UPI_ID);
 
-            if (!/^[A-Za-z0-9-]{6,50}$/.test(transactionID)) {
+            this.textContent = "UPI ID Copied!";
 
-                alert("Please enter a valid transaction reference.");
+        } catch (error) {
+
+            alert("UPI ID: " + UPI_ID);
+
+        }
+
+    });
+
+
+// ========================================
+// SUBMIT PAYMENT REFERENCE
+// ========================================
+
+document.getElementById("payment-confirmation-form")
+    .addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        if (!currentOrder ||
+            currentOrder.status !== "approved") {
+
+            alert("Payment is not approved yet.");
+
+            return;
+
+        }
+
+        const transactionID = document
+            .getElementById("transaction-id")
+            .value.trim();
+
+        if (!/^[A-Za-z0-9-]{6,50}$/.test(transactionID)) {
+
+            alert("Please enter a valid transaction reference.");
+
+            return;
+
+        }
+
+        const button = this.querySelector(
+            'button[type="submit"]'
+        );
+
+        button.disabled = true;
+
+        try {
+
+            await push(
+
+                ref(
+                    database,
+                    "paymentSubmissions/" + orderID
+                ),
+
+                {
+
+                    transactionId: transactionID,
+
+                    submittedAt: serverTimestamp()
+
+                }
+
+            );
+
+            alert(
+                "Payment details submitted. Awaiting verification."
+            );
+
+            button.textContent = "Payment Details Submitted";
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert("Unable to submit payment details.");
+
+            button.disabled = false;
+
+        }
+
+    });
+
+
+// ========================================
+// LIVE FIREBASE PAYMENT LISTENER
+// ========================================
+
+async function initializePayment() {
+
+    try {
+
+        if (!/^[A-Za-z0-9_-]{1,80}$/.test(orderID)) {
+
+            showError("Invalid Order ID.");
+
+            return;
+
+        }
+
+        await auth.authStateReady();
+
+        if (!auth.currentUser) {
+
+            showError(
+                "Order session not found. Please use your original browser."
+            );
+
+            return;
+
+        }
+
+        const orderRef = ref(
+            database,
+            "orders/" + orderID
+        );
+
+        onValue(orderRef, snapshot => {
+
+            if (!snapshot.exists()) {
+
+                showError("Order not found.");
 
                 return;
 
             }
 
-            const message = `*STUDYSUPPORT PAYMENT SUBMISSION*
+            const order = snapshot.val();
 
-Order ID: ${orderID}
+            if (order.customerUid !== auth.currentUser.uid) {
 
-Final Order Amount: ${formatPrice(finalAmount)}
+                showError("You cannot access this order.");
 
-Expected Advance: ${formatPrice(advanceAmount)}
+                return;
 
-Transaction ID / UTR: ${transactionID}
+            }
 
-Payment Method: UPI
+            currentOrder = order;
 
-Payment Status: Awaiting Verification
+            console.log("Live order status:", order.status);
 
-Please verify my payment and confirm my order.
+            if (order.status === "pending") {
 
-Thank you!`;
+                showWaiting();
 
-            const whatsappURL =
-                `https://wa.me/${BUSINESS_WHATSAPP}?text=${encodeURIComponent(message)}`;
+            } else if (order.status === "approved") {
 
-            window.location.href = whatsappURL;
+                showPayment(order);
+
+            } else if (order.status === "payment_submitted") {
+
+                showError("Payment is awaiting verification.");
+
+            } else if (order.status === "paid") {
+
+                showError("Payment has been verified.");
+
+            } else if (order.status === "completed") {
+
+                showError("Your order has been completed.");
+
+            } else if (order.status === "cancelled") {
+
+                showError("This order has been cancelled.");
+
+            } else {
+
+                showError("Unknown order status.");
+
+            }
+
+        }, error => {
+
+            console.error("Firebase listener error:", error);
+
+            showError("Unable to access order details.");
 
         });
 
+    } catch (error) {
 
-    // DISPLAY PAYMENT PAGE
+        console.error(error);
 
-    paymentError.hidden = true;
+        showError("Unable to connect to payment system.");
 
-    paymentCard.hidden = false;
+    }
 
 }
-
-
-// START PAYMENT SYSTEM
 
 initializePayment();
